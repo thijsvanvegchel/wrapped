@@ -948,8 +948,8 @@ const kA=K(/^aantal aanvragen/i),kL=K(/leveringen/i);
 add("Intro",{bg:"var(--blue)",ink:"#fff",deco:`<div class="blob" style="width:420px;height:420px;left:-190px;bottom:-230px;background:var(--lemon)"></div><div class="blob" style="width:640px;height:640px;right:-200px;top:-170px;background:var(--pink)"></div>`,t:`
  <p class="kick rv" ${d(.1)}>Jaaroverzicht</p>
  <h1 class="rv" ${d(.15)}>${esc(D.team)} in ${D.jaar}</h1>
- <p class="rv" ${d(.4)}>${D.analisten} analisten en ${D.kwaliteit} kwaliteits&shy;medewerker${D.kwaliteit==1?"":"s"}. Dit is jullie jaar in cijfers.</p>`,
- v:`<div class="ppl">${Array.from({length:n},(_,i)=>fig(i<D.analisten?"#fff":"var(--lemon)",.5+i*.05)).join("")}</div>`});}
+ <p class="rv" ${d(.4)}>Dit was ons jaar in cijfers.</p>`,
+ v:`<div class="ppl">${Array.from({length:n},(_,i)=>fig("#fff",.5+i*.05)).join("")}</div>`});}
 
 /* aanvragen */
 if(kA){const w=where(kA[1],kA[2],kA[3]),P=D.perjaar,mx=Math.max(...P.map(x=>x[1]+x[2]),1);

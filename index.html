@@ -1097,14 +1097,6 @@ if(D.vooruit.length)add("Vooruitblik",{bg:"var(--tang)",ink:"var(--ink)",t:`
 
 /* muziek */
 const MZ=D.muziek||{thema:[],nep:null,slides:[]};
-if(MZ.thema.length>2&&MZ.nep){const real=[MZ.thema[2],MZ.thema[MZ.thema.length-2]].map(x=>x[1]);
- quizSlide("Muziekquiz",{vraag:"Welk thema van het teamoverleg kwam dit jaar níet voorbij?",opties:[real[0],MZ.nep,real[1]],juist:MZ.nep,uitleg:`${MZ.nep} moet nog even wachten. Misschien in ${D.jaar+1}?`},"var(--blue)","#fff","Nog één keer raden","var(--lemon)");}
-if(MZ.thema.length)add("Soundtrack",{bg:"var(--ink)",ink:"#fff",t:`
- <p class="kick rv" ${d(.1)}>De soundtrack van het teamoverleg</p>
- <h2 class="rv" ${d(.2)} style="font-size:72px">${MZ.thema.length} thema’s, één jaar</h2>
- <svg class="vinyl spin" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="49" fill="#000"/>${[44,39,34,29,24].map(r=>`<circle r="${r}" fill="none" stroke="#ffffff1c" stroke-width=".8"/>`).join("")}<path d="M-30-30A42 42 0 0 1 10-41" stroke="#ffffff40" stroke-width="2" fill="none"/><circle r="15" fill="var(--pink)"/><circle r="2.2" fill="#000"/></svg>`,
- v:`<ol class="tracks">${MZ.thema.map((x,i)=>`<li class="rv" ${d(.35+i*.1)}><span class="n">${i+1}</span><b>${esc(x[1])}</b><span class="c">${esc([x[0],x[2]].filter(Boolean).join(" · "))}</span></li>`).join("")}</ol>`});
-
 /* prijzen */
 if(D.prijzen.length)add("Prijzen",{bg:"var(--pink)",ink:"var(--ink)",t:`
  <h2 class="rv" ${d(.1)} style="font-size:84px">De prijzen van ${D.jaar}</h2>`,
@@ -1112,7 +1104,7 @@ if(D.prijzen.length)add("Prijzen",{bg:"var(--pink)",ink:"var(--ink)",t:`
 
 /* samenvatting */
 {const t=D.tev,n=t.n.reduce((a,b)=>a+b,0),avg=n?t.cijfers.reduce((a,c,i)=>a+c*t.n[i],0)/n:null,L=D.leveringen[D.leveringen.length-1],F=[...D.functie].sort((a,b)=>b[1]-a[1])[0];
- const items=[["Aanvragen",kA?nl(kA[1]):null],["Geleverd",kL?nl(kL[1]):L?nl(L[1]):null],["Mediaan doorlooptijd",D.dl.p50[1]!=null?D.dl.p50[1]+" dagen":null],["Klantcijfer",avg?nl(avg,2):null],["Grootste fan",F?F[0]:null],["Team",`${D.analisten+D.kwaliteit} mensen`],["Soundtrack",MZ.thema.length?`${MZ.thema.length} muziekthema’s`:null]].filter(x=>x[1]);
+ const items=[["Aanvragen",kA?nl(kA[1]):null],["Geleverd",kL?nl(kL[1]):L?nl(L[1]):null],["Mediaan doorlooptijd",D.dl.p50[1]!=null?D.dl.p50[1]+" dagen":null],["Klantcijfer",avg?nl(avg,2):null],["Grootste fan",F?F[0]:null],["Team",`${D.analisten+D.kwaliteit} mensen`]].filter(x=>x[1]);
  add("Samenvatting",{bg:"var(--blue)",ink:"#fff",end:1,deco:`<div class="blob" style="width:560px;height:560px;right:-220px;top:-240px;background:var(--lemon)"></div>`,t:`
  <div class="card rv" ${d(.15)}><h2>${esc(D.team)} · ${D.jaar}</h2><div class="sum">${items.map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div></div>`,
  v:`<h2 class="rv" ${d(.4)} style="font-size:76px">${esc(D.afsluiter||"")}</h2>

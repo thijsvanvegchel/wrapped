@@ -270,7 +270,7 @@ p{color:#e9e9e9}
 .start>div:first-child>p:not(.kick):not(.small){font-size:22px}
 .start .songs li{background:#ffffff12}
 .start .songs li.ok span{background:#d6f58a;color:#121212}
-.start{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+.start{grid-template-columns:minmax(0,1fr)!important}
 .start .songs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;max-height:610px;overflow:auto}
 .start .songs li{grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px!important;padding:9px 10px 9px 12px!important;font-size:17px!important;border-radius:14px!important;line-height:1.25}
 .start .songs li span{width:30px!important;height:30px!important;font-size:15px!important}
@@ -292,14 +292,8 @@ p{color:#e9e9e9}
     <div style="display:flex;flex-direction:column;gap:28px">
       <p class="kick" id="sk"></p>
       <h1 id="st"></h1>
-      <p>De muziekfragmenten komen uit de map <b>muziek/</b> naast dit bestand. Staan ze er niet, kies ze dan hier; ze worden alleen op deze computer afgespeeld.</p>
-      <div class="btns"><button class="btn go" id="go">Start presentatie</button><label class="btn alt" for="files">Kies muziek</label><input type="file" id="files" accept="audio/*" multiple></div>
+      <div class="btns"><button class="btn go" id="go">Start presentatie</button></div>
       <p class="small">Pijltjes, spatie of een presentatieclicker om te bladeren · P pauze · M geluid · F volledig scherm</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <p class="kick">Soundtrack</p>
-      <ul class="songs" id="songs"></ul>
-      <div class="drop" id="drop">Of sleep mp3-bestanden hierheen.</div>
     </div>
   </section>
 </div>
@@ -1326,16 +1320,12 @@ for(const s of songs)DURS[s.idx]=Math.max(DURS[s.idx],s.duur*1000+800);
 let muted=false,curSong=null,stopT=null;
 const songsEl=document.getElementById("songs"),mmss=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,"0")}`;
 const srcOf=s=>s.url||(s.bestand?"muziek/"+encodeURIComponent(s.bestand):"");
-const drawSongs=()=>{songsEl.innerHTML=songs.length?songs.map((s,i)=>`<li class="${s.ok?"ok":""}"><span>${s.ok?"✓":s.ok===false?"✕":"…"}</span><div><b>${esc(s.titel||s.bestand)}</b>${s.artiest?` · ${esc(s.artiest)}`:""}<small>${esc(s.slide)} · vanaf ${mmss(s.start)}, ${s.duur} sec${s.ok===false?` · niet gevonden: muziek/${esc(s.bestand||"?")}`:""}</small></div>${s.ok?`<button class="btn alt pv" data-i="${i}" aria-label="Luister">▶</button>`:""}</li>`).join(""):`<li><span>♪</span><div>Geen nummers ingevuld in de Excel-lijst.</div></li>`;
+const drawSongs=()=>{if(!songsEl)return;songsEl.innerHTML=songs.length?songs.map((s,i)=>`<li class="${s.ok?"ok":""}"><span>${s.ok?"✓":s.ok===false?"✕":"…"}</span><div><b>${esc(s.titel||s.bestand)}</b>${s.artiest?` · ${esc(s.artiest)}`:""}<small>${esc(s.slide)} · vanaf ${mmss(s.start)}, ${s.duur} sec${s.ok===false?` · niet gevonden: muziek/${esc(s.bestand||"?")}`:""}</small></div>${s.ok?`<button class="btn alt pv" data-i="${i}" aria-label="Luister">▶</button>`:""}</li>`).join(""):`<li><span>♪</span><div>Geen nummers ingevuld in de Excel-lijst.</div></li>`;
  for(const bt of songsEl.querySelectorAll(".pv"))bt.addEventListener("click",()=>{const s=songs[+bt.dataset.i];curSong===s?stopSong():playSong(s)})};
 const probe=s=>{const src=srcOf(s);if(!src){s.ok=false;drawSongs();return}const a=new Audio();a.preload="auto";
  a.addEventListener("loadedmetadata",()=>{s.ok=true;s.audio=a;drawSongs()},{once:true});a.addEventListener("error",()=>{s.ok=false;drawSongs()},{once:true});a.src=src};
 songs.forEach(probe);drawSongs();
 const take=fl=>{for(const f of fl){const nf=norm(f.name);for(const s of songs){if((s.bestand&&norm(s.bestand)===nf)||(s.titel&&nf.includes(norm(s.titel)))){if(s.url)URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(f);s.ok=null;s.audio=null;probe(s)}}}};
-document.getElementById("files").addEventListener("change",e=>take(e.target.files));
-const drop=document.getElementById("drop");
-drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("hov")});drop.addEventListener("dragleave",()=>drop.classList.remove("hov"));
-drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("hov");take(e.dataTransfer.files)});
 const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();a._f=(a._f||0)+1;const id=a._f;const st=()=>{if(a._f!==id)return;const p=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)requestAnimationFrame(st);else if(done)done()};requestAnimationFrame(st)};
 const nowEl=document.getElementById("now"),nowT=document.getElementById("nowt");
 function stopSong(){clearTimeout(stopT);const s=curSong;curSong=null;nowEl.classList.remove("show","playing");if(s&&s.audio){const a=s.audio;fade(a,0,400,()=>a.pause())}}

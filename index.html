@@ -264,9 +264,18 @@ p{color:#e9e9e9}
 @keyframes spinA{to{--a:360deg}}
 .start{background:#121212!important;overflow:hidden}
 .start>div{position:relative;z-index:1}
-.start h1{color:#ff8f80}
+.start .small{color:#fff;opacity:.85}
+.start h1{color:#ff8f80;font-size:84px!important}
+.start>div:first-child{gap:22px!important}
+.start>div:first-child>p:not(.kick):not(.small){font-size:22px}
 .start .songs li{background:#ffffff12}
 .start .songs li.ok span{background:#d6f58a;color:#121212}
+.start{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+.start .songs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;max-height:610px;overflow:auto}
+.start .songs li{grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px!important;padding:9px 10px 9px 12px!important;font-size:17px!important;border-radius:14px!important;line-height:1.25}
+.start .songs li span{width:30px!important;height:30px!important;font-size:15px!important}
+.start .songs small{font-size:13px!important}
+.start .songs .pv{min-height:38px!important;width:38px;padding:0!important;justify-content:center;font-size:15px!important}
 @media(prefers-reduced-motion:reduce){.on .rib,.grain,.on .heart,.on .heart i.top{animation:none!important}}
 </style>
 </head>
@@ -972,6 +981,38 @@ const D={
     "duur": 15
    },
    {
+    "slide": "Aantal aanvragen",
+    "titel": "Ordinary",
+    "artiest": "",
+    "bestand": "ordinary.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Quiz: wie vroeg het meest",
+    "titel": "I Just Might",
+    "artiest": "",
+    "bestand": "i-just-might.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Grootste fan",
+    "titel": "Budapest",
+    "artiest": "George Ezra",
+    "bestand": "budapest.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Top instellingen",
+    "titel": "Man I Need",
+    "artiest": "",
+    "bestand": "man-i-need.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
     "slide": "Internationaal en synthetisch",
     "titel": "België",
     "artiest": "Het Goede Doel",
@@ -988,10 +1029,66 @@ const D={
     "duur": 15
    },
    {
+    "slide": "Wat viel op",
+    "titel": "The Fate of Ophelia",
+    "artiest": "Taylor Swift",
+    "bestand": "the-fate-of-ophelia.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Doorlooptijd",
+    "titel": "Black Coffee",
+    "artiest": "",
+    "bestand": "black-coffee.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Wat maakt het traag",
+    "titel": "Hey Jude",
+    "artiest": "The Beatles",
+    "bestand": "hey-jude.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Subteamrace",
+    "titel": "Bastille",
+    "artiest": "",
+    "bestand": "bastille.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Klanttevredenheid",
+    "titel": "Blinding Lights",
+    "artiest": "The Weeknd",
+    "bestand": "blinding-lights.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
     "slide": "Waar ging de tijd heen",
     "titel": "9 to 5",
     "artiest": "Dolly Parton",
     "bestand": "9-to-5.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Vooruitblik",
+    "titel": "Babydoll",
+    "artiest": "",
+    "bestand": "babydoll.mp3",
+    "start": 0.0,
+    "duur": 15
+   },
+   {
+    "slide": "Samenvatting",
+    "titel": "Cheerio",
+    "artiest": "",
+    "bestand": "cheerio.mp3",
     "start": 0.0,
     "duur": 15
    }
@@ -1229,7 +1326,7 @@ for(const s of songs)DURS[s.idx]=Math.max(DURS[s.idx],s.duur*1000+800);
 let muted=false,curSong=null,stopT=null;
 const songsEl=document.getElementById("songs"),mmss=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,"0")}`;
 const srcOf=s=>s.url||(s.bestand?"muziek/"+encodeURIComponent(s.bestand):"");
-const drawSongs=()=>{songsEl.innerHTML=songs.length?songs.map((s,i)=>`<li class="${s.ok?"ok":""}"><span>${s.ok?"✓":s.ok===false?"✕":"…"}</span><div><b>${esc(s.titel||s.bestand)}</b>${s.artiest?` · ${esc(s.artiest)}`:""}<small>${esc(s.slide)} · vanaf ${mmss(s.start)}, ${s.duur} sec${s.ok===false?` · niet gevonden: muziek/${esc(s.bestand||"?")}`:""}</small></div>${s.ok?`<button class="btn alt pv" data-i="${i}" style="min-height:52px;padding:0 22px;font-size:20px">▶ Luister</button>`:""}</li>`).join(""):`<li><span>♪</span><div>Geen nummers ingevuld in de Excel-lijst.</div></li>`;
+const drawSongs=()=>{songsEl.innerHTML=songs.length?songs.map((s,i)=>`<li class="${s.ok?"ok":""}"><span>${s.ok?"✓":s.ok===false?"✕":"…"}</span><div><b>${esc(s.titel||s.bestand)}</b>${s.artiest?` · ${esc(s.artiest)}`:""}<small>${esc(s.slide)} · vanaf ${mmss(s.start)}, ${s.duur} sec${s.ok===false?` · niet gevonden: muziek/${esc(s.bestand||"?")}`:""}</small></div>${s.ok?`<button class="btn alt pv" data-i="${i}" aria-label="Luister">▶</button>`:""}</li>`).join(""):`<li><span>♪</span><div>Geen nummers ingevuld in de Excel-lijst.</div></li>`;
  for(const bt of songsEl.querySelectorAll(".pv"))bt.addEventListener("click",()=>{const s=songs[+bt.dataset.i];curSong===s?stopSong():playSong(s)})};
 const probe=s=>{const src=srcOf(s);if(!src){s.ok=false;drawSongs();return}const a=new Audio();a.preload="auto";
  a.addEventListener("loadedmetadata",()=>{s.ok=true;s.audio=a;drawSongs()},{once:true});a.addEventListener("error",()=>{s.ok=false;drawSongs()},{once:true});a.src=src};

@@ -1,8 +1,1 @@
-Zet hier de mp3-bestanden neer, met precies deze namen:
-
-ddu-du-ddu-du.mp3
-belgie.mp3
-another-one-bites-the-dust.mp3
-9-to-5.mp3
-
-Andere namen? Pas dan de kolom "Bestand in map muziek/" aan in de Excel-lijst (tabblad Muziek per slide).
+Zet hier de mp3-bestanden neer. Welk bestand bij welke slide hoort, staat in de Excel-lijst (tabblad Muziek per slide), kolom 'Bestand in map muziek/'.

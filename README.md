@@ -4,11 +4,7 @@ Geanimeerd jaaroverzicht in 16:9, voor op het grote scherm.
 
 ## Zo gebruik je het
 
-1. Zet de mp3-bestanden in de map `muziek/`, met precies deze namen:
-   - `ddu-du-ddu-du.mp3` (slide Intro)
-   - `belgie.mp3` (slide Internationaal en synthetisch)
-   - `another-one-bites-the-dust.mp3` (slide Leveringen)
-   - `9-to-5.mp3` (slide Waar ging de tijd heen)
+1. Zet de mp3-bestanden in de map `muziek/`. Welk bestand bij welke slide hoort, staat in de Excel-lijst op het tabblad **Muziek per slide** (15 fragmenten; Type instelling, Soorten aanvragen en Status zijn stil).
 2. Open `index.html` in Chrome of Edge (dubbelklik, of via GitHub Pages).
 3. Op het startscherm zie je per nummer een vinkje als het bestand gevonden is. Met "Luister" hoor je het fragment vooraf.
 4. Klik **Start presentatie**. Druk op **F** voor volledig scherm.

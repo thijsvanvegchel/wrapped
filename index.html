@@ -1060,7 +1060,7 @@ const D={
     "duur": 15
    },
    {
-    "slide": "Vooruitblik",
+    "slide": "Soorten aanvragen",
     "titel": "Babydoll",
     "artiest": "",
     "bestand": "babydoll.mp3",
@@ -1243,21 +1243,16 @@ if(D.subteams.length){const T=D.subteams,mx=Math.max(...T.map(t=>t[2]||t[1])),be
  v:`<div class="cols" style="--m:${ord.length};height:560px">${ord.map((x,i)=>`<div class="co${x[1]===mx?" pk":""}"><em>${x[1]}×</em><i style="height:${x[1]/mx*84}%;background:${x[1]===mx?"var(--ink)":"#ffffff2e"};--d:${.4+i*.08}s"></i><small style="font-weight:700;font-size:30px">${x[0]}</small></div>`).join("")}</div>`});}}
 
 /* fte */
-if(D.fte.length){const F=[...D.fte].sort((a,b)=>b[2]-a[2]),sum=F.reduce((a,f)=>a+f[2],0),mx=F[0][2],pct=Math.round(F[0][2]/sum*100);
+if(D.fte.length){const F=[...D.fte].sort((a,b)=>b[2]-a[2]),sum=F.reduce((a,f)=>a+f[2],0),mx=F[0][2],raw=F.map(f=>f[2]/sum*100),P=raw.map(Math.floor);raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]).slice(0,100-P.reduce((a,b)=>a+b,0)).forEach(([,i])=>P[i]++);const pct=P[0];
  add("Waar ging de tijd heen",{bg:"var(--ink)",ink:"#fff",t:`
  <p class="kick rv" ${d(.1)}>Waar ging de tijd heen?</p>
  <h2 class="rv" ${d(.2)} style="font-size:72px">${pct}% naar ${esc(F[0][0].toLowerCase())}</h2>
- <p class="small rv" ${d(1.1)}>In fte, samen ${nl(sum,1)} fte</p>`,
- v:`<div class="rows">${F.map((f,i)=>`<div class="row rv" ${d(.3+i*.06)}><b>${esc(f[0])}</b><span>${nl(f[2],1)}</span><div class="track"><div class="fill" style="width:${f[2]/mx*100}%;background:${i?"#ffffffb3":"var(--lemon)"};--d:${.4+i*.06}s"></div></div></div>`).join("")}</div>`});}
-
-/* vooruit */
-if(D.vooruit.length)add("Vooruitblik",{bg:"var(--tang)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Vooruitblik</p>
- <h2 class="rv" ${d(.2)} style="font-size:84px">En wat zien we gebeuren?</h2>`,
- v:`${D.vooruit.map((v,i)=>`<div class="sticker rv" ${d(.4+i*.25)} style="color:${i%2?"#f4f4f4":"var(--acc)"}">${esc(v)}</div>`).join("")}`});
+ <p class="small rv" ${d(1.1)}>In procenten van de totale inzet</p>`,
+ v:`<div class="rows">${F.map((f,i)=>`<div class="row rv" ${d(.3+i*.06)}><b>${esc(f[0])}</b><span>${P[i]}%</span><div class="track"><div class="fill" style="width:${f[2]/mx*100}%;background:${i?"#ffffffb3":"var(--lemon)"};--d:${.4+i*.06}s"></div></div></div>`).join("")}</div>`});}
 
 /* muziek */
 const MZ=D.muziek||{thema:[],nep:null,slides:[]};
+
 /* prijzen */
 if(D.prijzen.length)add("Prijzen",{bg:"var(--pink)",ink:"var(--ink)",t:`
  <h2 class="rv" ${d(.1)} style="font-size:84px">De prijzen van ${D.jaar}</h2>`,

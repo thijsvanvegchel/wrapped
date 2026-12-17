@@ -1198,13 +1198,6 @@ if(D.leveringen.length){const L=D.leveringen,mx=Math.max(...L.map(x=>x[1])),last
  <p class="rv" ${d(.5)}>${kL?`${where(kL[1],kL[2],kL[3])==="binnen"?"In de lijn van eerdere jaren":"Anders dan eerdere jaren"}: ${nl(kL[2])} tot ${nl(kL[3])} in ${esc(kL[5]||"eerdere jaren")}.`:""}</p>`,
  v:`<div class="cols" style="--m:${L.length};height:560px">${L.map((x,i)=>`<div class="co${x===last?" pk":""}"><em>${nl(x[1])}</em><i style="height:${x[1]/mx*86}%;--d:${.4+i*.08}s"></i><small>${esc(x[0])}</small></div>`).join("")}</div>`});}
 
-/* opvallend */
-{const out=D.kern.map(k=>({k,w:where(k[1],k[2],k[3])})).filter(o=>o.w==="boven"||o.w==="onder");
- if(out.length)add("Wat viel op",{bg:"var(--tang)",ink:"var(--ink)",t:`
- <h2 class="rv" ${d(.1)} style="font-size:84px">Wat viel op?</h2>
- <p class="rv" ${d(.2)}>Deze kerncijfers vielen buiten de bandbreedte van eerdere jaren.</p>`,
- v:`<div class="outs">${out.slice(0,5).map((o,i)=>{const good=(o.w==="onder")===(String(o.k[4]).toLowerCase()==="ja");return `<div class="out rv" ${d(.35+i*.14)}><span class="ar" style="background:${good?"var(--teal)":"var(--pink)"}">${o.w==="boven"?"↑":"↓"}</span><div><b>${esc(o.k[0])}</b><small>${o.w==="boven"?"hoogste":"laagste"} eerder was ${nl(o.w==="boven"?o.k[3]:o.k[2])}</small></div><span>${nl(o.k[1])}</span></div>`}).join("")}</div>`});}
-
 /* doorlooptijd */
 if(D.dl.p50[1]!=null){const [o5,n5]=D.dl.p50,[o7,n7]=D.dl.p75,vals=[o5,n5,o7,n7].filter(x=>x!=null),lo=Math.min(...vals)*.75,hi=Math.max(...vals)*1.06,p=x=>(x-lo)/(hi-lo)*100;
  const dump=(lab,o,n,dl)=>o==null?"":`<div class="dr rv" ${d(dl)}><b>${lab}</b><div class="dt"><div class="l" style="left:${p(n)}%;width:${p(o)-p(n)}%;--d:${dl+.3}s;background:#ffffff88"></div><div class="p" style="left:${p(o)}%;border-color:#fff"><small>${o}</small></div><div class="p" style="left:${p(n)}%;background:var(--lemon);border-color:var(--lemon)"><small>${n}</small></div></div></div>`;

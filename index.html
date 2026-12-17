@@ -77,7 +77,7 @@ h1.rv,h2.rv{transform:none}
 /* people */
 .ppl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 26px;max-width:400px;margin:0 auto}
 .ppl svg{width:100%;height:auto;transform:scale(0)}
-.on .ppl svg{animation:pop .45s cubic-bezier(.2,.9,.2,1.5) both;animation-delay:var(--d)}
+.on .ppl svg{animation:pop .7s cubic-bezier(.2,.9,.2,1.5) both;animation-delay:var(--d)}
 /* range */
 .rng{position:relative;height:84px;flex:none}
 .rng .ln{position:absolute;left:0;right:0;top:34px;height:6px;border-radius:3px;background:currentColor;opacity:.2}
@@ -959,7 +959,7 @@ const D={
     "artiest": "BLACKPINK",
     "bestand": "ddu-du-ddu-du.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 8
    },
    {
     "slide": "Aantal aanvragen",
@@ -1101,7 +1101,7 @@ add("Intro",{bg:"var(--blue)",ink:"#fff",deco:`<div class="blob" style="width:42
  <p class="kick rv" ${d(.1)}>Jaaroverzicht</p>
  <h1 class="rv" ${d(.15)}>${esc(D.team)} in ${D.jaar}</h1>
  <p class="rv" ${d(.4)}>Dit was ons jaar in cijfers.</p>`,
- v:`<div class="ppl">${Array.from({length:n},(_,i)=>fig("#fff",.5+i*.05)).join("")}</div>`});}
+ v:`<div class="ppl">${Array.from({length:n},(_,i)=>fig("#fff",.6+i*.2)).join("")}</div>`});}
 
 /* aanvragen */
 if(kA){const w=where(kA[1],kA[2],kA[3]),P=D.perjaar,mx=Math.max(...P.map(x=>x[1]+x[2]),1);

@@ -1152,7 +1152,7 @@ if(so.length){const sum=so.reduce((a,s)=>a+s[1],0),raw=so.map(s=>s[1]/sum*100);l
  const cells=bl.flatMap((n,i)=>Array(n).fill(PAL[i%PAL.length]));
  add("Soorten aanvragen",{bg:"var(--ink)",ink:"#fff",t:`
  <p class="kick rv" ${d(.1)}>Soorten aanvragen</p>
- <h2 class="rv" ${d(.2)} style="font-size:70px">${bl[0]} van elke 100 waren <span style="color:var(--lemon)">${esc(so[0][0].toLowerCase())}</span></h2>
+ <h2 class="rv" ${d(.2)} style="font-size:70px">${bl[0]} van elke 100 waren <span style="color:var(--lemon)">${esc(so[0][0].toLowerCase())}</span> aanvragen</h2>
  <div class="legend rv" ${d(1.4)}>${so.map((s,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i>${esc(s[0])} · ${bl[i]}%</div>`).join("")}</div>`,
  v:`<div class="grid100">${cells.map((c,i)=>`<i style="background:${c};--d:${.35+i*.012}s"></i>`).join("")}</div>`});}
 

@@ -280,6 +280,15 @@ p{color:#e9e9e9}
 .start .songs small{font-size:13px!important}
 .start .songs .pv{min-height:38px!important;width:38px;padding:0!important;justify-content:center;font-size:15px!important}
 @media(prefers-reduced-motion:reduce){.on .rib,.grain,.on .heart,.on .heart i.top{animation:none!important}}
+.dgrps{display:flex;flex-direction:column;gap:46px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
+.dh b{font-size:28px;color:#f4f4f4;font-weight:600}
+.chip{font:600 20px Figtree;color:#121212;background:var(--acc);border-radius:20px;padding:4px 14px;white-space:nowrap;text-shadow:none}
+.dbar{display:grid;grid-template-columns:70px minmax(0,1fr) 80px;gap:16px;align-items:center;margin-top:12px}
+.dbar small{font-size:20px;color:#cfcfcf}
+.dbar .track{grid-column:auto;height:34px;border-radius:17px}
+.dbar .fill{border-radius:17px}
+.dbar span{font:500 34px Figtree;color:#f4f4f4;text-align:right}
 </style>
 </head>
 <body>
@@ -1198,14 +1207,15 @@ if(D.dl.p50[1]!=null){const [o5,n5]=D.dl.p50,[o7,n7]=D.dl.p75,vals=[o5,n5,o7,n7]
  <div class="big rv" ${d(.2)} style="color:var(--lemon)"><span data-n="${n5}">0</span></div>
  <h2 class="rv" ${d(.3)}>dagen. Dat waren er ${o5} in ${D.jaar-1}.</h2>
  <p class="rv" ${d(1.1)}>Doorlooptijden blijven dalen: ${o5-n5} dagen sneller.</p>`,
- v:`<div class="db" style="gap:50px">${dump("Mediaan (50%)",o5,n5,.5)}${dump("Driekwart (75%)",o7,n7,.7)}</div>
- <div class="key rv" ${d(1)} style="margin-top:30px"><span><i style="border-color:#fff"></i>Vorige meting</span><span><i style="background:var(--lemon);border-color:var(--lemon)"></i>Nu</span></div>`});}
+ v:(()=>{const mx=Math.max(o5,n5,o7||0,n7||0),y0=D.jaar-1,grp=(lab,o,n,dl)=>o==null?"":`<div class="dgrp rv" ${d(dl)}><div class="dh"><b>${lab}</b><span class="chip">${n<o?`${o-n} dagen sneller`:n>o?`${n-o} dagen langer`:"gelijk"}</span></div>
+  <div class="dbar"><small>${y0}</small><div class="track"><div class="fill" style="width:${o/mx*100}%;background:#ffffff40;--d:${dl+.2}s"></div></div><span>${o}</span></div>
+  <div class="dbar"><small>${D.jaar}</small><div class="track"><div class="fill" style="width:${n/mx*100}%;background:linear-gradient(90deg,#ff4d5e,#ff9a3c,#ffe14a,#3fd46f,#2f8bff);--d:${dl+.45}s"></div></div><span style="color:var(--acc)">${n}</span></div></div>`;
+  return `<div class="dgrps">${grp("De helft van de aanvragen klaar binnen",o5,n5,.5)}${grp("Driekwart van de aanvragen klaar binnen",o7,n7,.8)}</div><p class="small rv" ${d(1.2)}>In dagen</p>`})()});}
 
 /* traag */
 if(D.drivers.length){const R=D.drivers,mx=Math.max(...R.map(r=>Math.max(r[3],r[4])))*1.12,p=x=>x/mx*100,worst=[...R].sort((a,b)=>b[3]/b[4]-a[3]/a[4])[0],ratio=worst[3]/worst[4];
  add("Invloed op doorlooptijd",{bg:"var(--pink)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Wat heeft invloed op de doorlooptijd?</p>
- <h2 class="rv" ${d(.2)} style="font-size:72px">Met ${esc(worst[0].toLowerCase())} duurt het ${nl(ratio,1).replace(/,0$/,"")}× zo lang</h2>
+ <h2 class="rv" ${d(.1)} style="font-size:68px">Wat heeft invloed op de doorlooptijd?</h2>
  <div class="key rv" ${d(1)}><span><i style="background:var(--ink)"></i>Eerste groep (ja, nieuw, standaard)</span><span><i style="background:#fff"></i>Tweede groep</span></div>
  <p class="small rv" ${d(1.1)}>Mediaan in dagen</p>`,
  v:`<div class="db">${R.map((r,i)=>{const a=Math.min(r[3],r[4]),b=Math.max(r[3],r[4]);return `<div class="dr rv" ${d(.35+i*.12)}><b>${esc(r[0])}: ${esc(r[1])} of ${esc(r[2])}</b><div class="dt"><div class="l" style="left:${p(a)}%;width:${p(b)-p(a)}%;--d:${.6+i*.12}s"></div><div class="p" style="left:${p(r[4])}%;background:#fff"><small>${r[4]}</small></div><div class="p" style="left:${p(r[3])}%;background:var(--ink)"><small>${r[3]}</small></div></div></div>`}).join("")}</div>`});}

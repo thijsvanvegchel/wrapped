@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:#07060a;color:#fff;font:26px/1.4 Figtree,system-ui,sans-serif}
-.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:#121212;--chrome:#fff}
+.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:#181818;--chrome:#fff}
 .deck{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 .sl{flex:0 0 1600px;height:900px;scroll-snap-align:start;position:relative;overflow:hidden;padding:120px 110px 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:90px;align-items:center;cursor:pointer;user-select:none}
@@ -199,7 +199,8 @@ h1.rv,h2.rv{transform:none}
 
 /* ---- 2026-stijl: donker, korrel, gloeiende banden ---- */
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.sl{background:#121212!important;--ink:var(--acc)}
+.sl{background:#1b1b1d!important;--ink:var(--acc)}
+.L,.R{text-shadow:0 2px 18px #000a}
 .sl::after{display:none}
 .rib{position:absolute;left:-6%;top:-6%;width:112%;height:112%;pointer-events:none;z-index:0}
 .rib.fx{transform:scaleX(-1)}
@@ -314,25 +315,25 @@ const D={
  "kern": [
   [
    "Aantal aanvragen",
-   645,
-   600,
-   649,
+   691,
+   625,
+   678,
    "nee",
    "dezelfde periode van 2021–2025"
   ],
   [
    "Aantal actieve aanvragen",
-   215,
-   140,
-   181,
+   231,
+   143,
+   178,
    "ja",
    "dezelfde periode van 2021–2025"
   ],
   [
    "Aantal leveringen",
-   523,
-   512,
-   570,
+   550,
+   533,
+   598,
    "nee",
    "dezelfde periode van 2021–2025"
   ],
@@ -346,27 +347,11 @@ const D={
   ],
   [
    "P75 doorlooptijd bewerkingen",
-   33,
-   29,
-   41,
+   34,
+   32,
+   42,
    "ja",
    "dezelfde periode van 2021–2025"
-  ],
-  [
-   "P50 doorlooptijd totaal, heel 2025",
-   49,
-   53,
-   63,
-   "ja",
-   "2021–2024"
-  ],
-  [
-   "P75 doorlooptijd totaal, heel 2025",
-   106,
-   111,
-   126,
-   "ja",
-   "2021–2024"
   ]
  ],
  "soorten": [
@@ -423,8 +408,8 @@ const D={
   ],
   [
    "2026",
-   397,
-   248
+   422,
+   269
   ]
  ],
  "instJaren": [
@@ -443,7 +428,7 @@ const D={
    68,
    93,
    111,
-   79
+   87
   ],
   [
    "Amsterdam UMC",
@@ -452,7 +437,7 @@ const D={
    51,
    58,
    60,
-   61
+   64
   ],
   [
    "Erasmus MC",
@@ -470,7 +455,7 @@ const D={
    50,
    47,
    48,
-   54
+   56
   ],
   [
    "NKI-AVL",
@@ -479,7 +464,7 @@ const D={
    42,
    35,
    50,
-   48
+   52
   ],
   [
    "Radboudumc",
@@ -497,7 +482,7 @@ const D={
    23,
    31,
    20,
-   24
+   27
   ],
   [
    "Maastricht UMC+",
@@ -506,7 +491,7 @@ const D={
    15,
    15,
    19,
-   26
+   25
   ],
   [
    "LUMC",
@@ -524,7 +509,7 @@ const D={
    12,
    12,
    17,
-   18
+   21
   ],
   [
    "Isala",
@@ -593,11 +578,11 @@ const D={
  "type": [
   [
    "Zorginstelling/ziekenhuis",
-   399
+   432
   ],
   [
    "Onderwijs- of kennisinstituut",
-   158
+   170
   ],
   [
    "Non-profit organisatie",
@@ -605,7 +590,7 @@ const D={
   ],
   [
    "Commerciële organisatie",
-   12
+   13
   ],
   [
    "GGD",
@@ -614,32 +599,32 @@ const D={
  ],
  "functie": [
   [
-   "PhD-kandidaat",
-   172
+   "Medisch specialist",
+   188
   ],
   [
-   "Medisch specialist",
-   165
+   "PhD-kandidaat",
+   182
   ],
   [
    "Wetenschappelijk onderzoeker",
-   124
-  ],
-  [
-   "Project-/onderzoeksleider",
-   34
+   133
   ],
   [
    "Anders",
+   35
+  ],
+  [
+   "Project-/onderzoeksleider",
    33
   ],
   [
    "Adviseur/beleidsfunctionaris",
-   22
+   23
   ],
   [
    "Arts in opleiding (ANIOS/AIOS)",
-   18
+   19
   ],
   [
    "Project-/onderzoeksmedewerker",
@@ -651,7 +636,7 @@ const D={
   ],
   [
    "Overige zorgprofessional",
-   4
+   5
   ],
   [
    "Raad van Bestuur",
@@ -659,13 +644,6 @@ const D={
   ]
  ],
  "intl": [
-  [
-   "2024",
-   11,
-   507,
-   5,
-   343
-  ],
   [
    "2025",
    16,
@@ -676,11 +654,86 @@ const D={
   [
    "2026",
    22,
-   576,
-   7,
-   516
+   623,
+   8,
+   542
   ]
  ],
+ "intlOrg": [
+  [
+   "AstraZeneca",
+   3
+  ],
+  [
+   "London School of Hygiene and Tropical Medicine",
+   3
+  ],
+  [
+   "Elypta AB",
+   2
+  ],
+  [
+   "German Cancer Research Center (DKFZ)",
+   2
+  ],
+  [
+   "Karolinska Institutet",
+   2
+  ],
+  [
+   "Mayo Clinic",
+   2
+  ],
+  [
+   "University of Liège",
+   2
+  ],
+  [
+   "UZ Brussel",
+   2
+  ],
+  [
+   "Aarhus Universitet",
+   1
+  ],
+  [
+   "Arbeitsgemeinschaft Deutscher Tumorzentren",
+   1
+  ],
+  [
+   "Belgian Cancer Registry",
+   1
+  ],
+  [
+   "BeOne Medicines",
+   1
+  ],
+  [
+   "BML Munjal University",
+   1
+  ],
+  [
+   "Celvion Therapeutics",
+   1
+  ],
+  [
+   "Centre for Genomic Regulation (CRG)",
+   1
+  ],
+  [
+   "De La Salle University",
+   1
+  ],
+  [
+   "ElmediX",
+   1
+  ],
+  [
+   "EORTC",
+   1
+  ]
+ ],
+ "intlPeriode": "sinds 2024",
  "synth": [
   [
    "2023",
@@ -702,15 +755,15 @@ const D={
  "status": [
   [
    "Opgelost",
-   0.6
+   0.59
   ],
   [
    "Actief",
-   0.32
+   0.33
   ],
   [
    "Geannuleerd",
-   0.09
+   0.08
   ]
  ],
  "leveringen": [
@@ -736,17 +789,17 @@ const D={
   ],
   [
    "2026",
-   523
+   550
   ]
  ],
  "dl": {
   "p50": [
    59,
-   49
+   50
   ],
   "p75": [
    113,
-   102
+   105
   ]
  },
  "drivers": [
@@ -814,11 +867,11 @@ const D={
    5
   ],
   "n": [
-   9,
-   25,
-   22,
-   9,
-   1,
+   14,
+   28,
+   28,
+   10,
+   2,
    1
   ],
   "kw": [
@@ -833,6 +886,10 @@ const D={
    [
     "Q3",
     8.5
+   ],
+   [
+    "Q4",
+    8.625
    ]
   ],
   "eerder": [
@@ -912,8 +969,8 @@ const D={
    "PhD-kandidaat",
    "Wetenschappelijk onderzoeker"
   ],
-  "juist": "PhD-kandidaat",
-  "uitleg": "172 aanvragen, net iets meer dan medisch specialisten (165)."
+  "juist": "Medisch specialist",
+  "uitleg": "188 aanvragen, net iets meer dan PhD-kandidaten (182)."
  },
  "prijzen": [],
  "muziek": {
@@ -1172,13 +1229,25 @@ if(so.length){const sum=so.reduce((a,s)=>a+s[1],0),raw=so.map(s=>s[1]/sum*100);l
  <div class="legend rv" ${d(1.4)}>${so.map((s,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i>${esc(s[0])} · ${bl[i]}%</div>`).join("")}</div>`,
  v:`<div class="grid100">${cells.map((c,i)=>`<i style="background:${c};--d:${.35+i*.012}s"></i>`).join("")}</div>`});}
 
-/* internationaal + synthetisch */
-if(D.intl.length||D.synth.length){const I=D.intl,lastI=I[I.length-1],firstI=I[0],x=lastI&&firstI&&firstI[1]?lastI[1]/firstI[1]:0,
- mini=(arr,hl,base)=>{const m=Math.max(...arr.map(a=>a[1]),1);return `<div class="cols" style="--m:${arr.length}">${arr.map((a,i)=>`<div class="co"><em>${a[1]}</em><i style="height:${a[1]/m*74}%;background:${i===arr.length-1?hl:base};--d:${.6+i*.08}s"></i><small>${esc(a[0])}</small></div>`).join("")}</div>`};
+/* internationaal */
+if(D.intl.length){const I=D.intl,lastI=I[I.length-1],firstI=I[0],x=firstI[1]?lastI[1]/firstI[1]:0,O=[...(D.intlOrg||[])].sort((a,b)=>b[1]-a[1]);
+ let lst="";if(O.length){const top=O[0][1],first=O.filter(o=>o[1]===top),rest=O.filter(o=>o[1]<top),v2=rest.length?rest[0][1]:0,sec=rest.filter(o=>o[1]===v2);
+  lst=`<p class="kick rv" ${d(.4)}>Vaakste internationale aanvragers${D.intlPeriode?` (${esc(D.intlPeriode)})`:""}</p><ol class="list">${first.map((o,i)=>`<li class="rv" ${d(.5+i*.13)}><span class="n">1</span><span class="t">${esc(o[0])}</span><span class="c">${o[1]}×</span></li>`).join("")}${sec.length?`<li class="rv" ${d(.5+first.length*.13)}><span class="n">${first.length+1}</span><span class="t" style="font-size:26px;line-height:1.35">${sec.map(o=>esc(o[0])).join(" · ")}</span><span class="c">${v2}× elk</span></li>`:""}</ol>`}
  add("Internationaal en synthetisch",{bg:"var(--lemon)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Ook de moeite waard</p>
- ${lastI?`<div class="card rv" ${d(.25)}><h2>${lastI[1]} internationale aanvragen</h2><p>${x>=1.5?`${nl(x,1).replace(",0","")}× zoveel als in ${esc(firstI[0])}. `:""}${nl(lastI[1]/(lastI[1]+lastI[2])*100)}% van alle aanvragen.</p>${mini(I.map(r=>[r[0],r[1]]),"var(--blue)","#ffffff2e")}</div>`:""}`,
- v:D.synth.length?`<div class="card rv" ${d(.45)} style="margin-top:58px"><h2>${D.synth[D.synth.length-1][1]} synthetische datasets geleverd</h2><p style="opacity:0">.</p>${mini(D.synth,"var(--lemon)","#ffffff55")}</div>`:""});}
+ <p class="kick rv" ${d(.1)}>Over de grens</p>
+ <div class="big rv" ${d(.2)} data-n="${lastI[1]}">0</div>
+ <h2 class="rv" ${d(.3)}>internationale aanvragen in ${esc(lastI[0])}</h2>
+ <p class="rv" ${d(.5)}>${x>=1.5?`${nl(x,1).replace(",0","")}× zoveel als in ${esc(firstI[0])}. `:lastI[1]>firstI[1]?`${lastI[1]-firstI[1]} meer dan in ${esc(firstI[0])}. `:""}${nl(lastI[1]/(lastI[1]+lastI[2])*100)}% van alle aanvragen.</p>`,
+ v:lst||""});}
+
+/* synthetisch */
+if(D.synth.length){const Sy=D.synth,last=Sy[Sy.length-1],prev=Sy[Sy.length-2],m=Math.max(...Sy.map(a=>a[1]),1);
+ add("Synthetische data",{bg:"var(--blue)",ink:"#fff",t:`
+ <p class="kick rv" ${d(.1)}>Synthetische data</p>
+ <div class="big rv" ${d(.2)} data-n="${last[1]}">0</div>
+ <h2 class="rv" ${d(.3)}>synthetische datasets geleverd</h2>
+ ${prev?`<p class="rv" ${d(.5)}>In ${esc(prev[0])} waren het er ${prev[1]}.</p>`:""}`,
+ v:`<div class="cols" style="--m:${Sy.length};height:520px">${Sy.map((a,i)=>`<div class="co${i===Sy.length-1?" pk":""}"><em>${a[1]}</em><i style="height:${a[1]/m*84}%;--d:${.4+i*.08}s"></i><small>${esc(a[0])}</small></div>`).join("")}</div>`});}
 
 /* status */
 if(D.status.length){const sc={opgelost:"var(--teal)",actief:"var(--pink)",geannuleerd:"#bdbdbd"},col=(n,i)=>sc[n.toLowerCase()]||PAL[i],top=[...D.status].sort((a,b)=>b[1]-a[1])[0];
@@ -1242,9 +1311,9 @@ if(D.subteams.length){const T=D.subteams,mx=Math.max(...T.map(t=>t[2]||t[1])),be
  add("Klanttevredenheid",{bg:"var(--lemon)",ink:"var(--ink)",t:`
  <p class="kick rv" ${d(.1)}>Klanten gaven jullie gemiddeld een</p>
  <div class="big rv" ${d(.2)}><span data-n="${avg.toFixed(2)}" data-dec="2">0</span></div>
- <p class="rv" ${d(.3)}>${n} beoordelingen. Een ${top} werd het vaakst gegeven.</p>
+ <p class="rv" ${d(.3)}>${n} beoordelingen. ${(()=>{const tops=ord.filter(x=>x[1]===mx).map(x=>x[0]).sort((a,b)=>a-b);return tops.length>1?`Een ${tops.slice(0,-1).join(", een ")} en een ${tops[tops.length-1]} werden allebei ${mx} keer gegeven.`:`Een ${top} werd het vaakst gegeven.`})()}</p>
  <div class="stats" style="grid-template-columns:repeat(${trend.length},minmax(0,1fr))">${trend.map((x,i)=>`<div class="stat rv" ${d(.9+i*.1)} style="${i===trend.length-1?"background:var(--acc)!important;color:#121212!important;border-color:var(--acc)":""}"><small>${esc(x[0])}</small><b>${nl(x[1],2)}</b></div>`).join("")}</div>`,
- v:`<div class="cols" style="--m:${ord.length};height:560px">${ord.map((x,i)=>`<div class="co${x[0]===top?" pk":""}"><em>${x[1]}×</em><i style="height:${x[1]/mx*84}%;background:${x[0]===top?"var(--ink)":"#ffffff2e"};--d:${.4+i*.08}s"></i><small style="font-weight:700;font-size:30px">${x[0]}</small></div>`).join("")}</div>`});}}
+ v:`<div class="cols" style="--m:${ord.length};height:560px">${ord.map((x,i)=>`<div class="co${x[1]===mx?" pk":""}"><em>${x[1]}×</em><i style="height:${x[1]/mx*84}%;background:${x[1]===mx?"var(--ink)":"#ffffff2e"};--d:${.4+i*.08}s"></i><small style="font-weight:700;font-size:30px">${x[0]}</small></div>`).join("")}</div>`});}}
 
 /* fte */
 if(D.fte.length){const F=[...D.fte].sort((a,b)=>b[2]-a[2]),sum=F.reduce((a,f)=>a+f[2],0),mx=F[0][2],pct=Math.round(F[0][2]/sum*100);
@@ -1288,17 +1357,29 @@ const PC={"var(--blue)":["var(--lemon)","var(--pink)"],"var(--lemon)":["var(--pi
 const parts=bg=>{const c=PC[bg]||["#fff","#fff"];let o="";for(let i=0;i<5;i++){o+=`<svg class="pt" viewBox="0 0 20 20" aria-hidden="true" style="--x:${i%2?96.5:1.5}%;--y:${(16+rnd()*74).toFixed(0)}%;--s:${(14+rnd()*14).toFixed(0)}px;--t:${(3+rnd()*4).toFixed(1)}s;fill:${c[i%2]}">${SH[Math.floor(rnd()*SH.length)]}</svg>`}return o};
 const deck=document.getElementById("deck"),segs=document.getElementById("segs"),stage=document.getElementById("stage");
 const ACC={"var(--blue)":"#b4aeff","var(--lemon)":"#d6f58a","var(--pink)":"#ff9a8b","var(--ink)":"#ff9a8b","var(--tang)":"#ffb98a","var(--teal)":"#8ff0cf","var(--blush)":"#ffa3d1"};
-const ribbon=(sd)=>{let s=sd*9301+49297;const r=()=>(s=s*16807%2147483647)/2147483647;const W=800,H=450,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
- const L=[[150,"#5a0f1e"],[128,"#d4373a"],[106,"#ff8a3d"],[86,"#39d46a"],[66,"#2f6bff"],[44,"#6fc8ff"],[22,"#e6fbff"]];
- const band=(y0,y1,a,b)=>{for(const [w,col] of L){x.strokeStyle=col;x.lineWidth=w*(.8+a*.4);x.lineCap="round";x.beginPath();x.moveTo(-160,y0);x.bezierCurveTo(W*.3,y0+b*160,W*.6,y1-b*200,W+160,y1);x.stroke()}};
- const g=document.createElement("canvas");g.width=W;g.height=H;const gx=g.getContext("2d");
- x.fillStyle="#121212";x.fillRect(0,0,W,H);
+const ribbon=(sd)=>{let s=sd*9301+49297;const r=()=>(s=s*16807%2147483647)/2147483647;const W=400,H=225;
+ const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
  const kind=sd%3;
- if(kind!==2)band(-40+r()*60,60+r()*90,r(),r()-.3);
- if(kind!==1)band(H-30-r()*70,H+40+r()*60,r(),.3-r());
- if(kind===2)band(H*.15+r()*40,-60,r(),-.4);
- gx.fillStyle="#121212";gx.fillRect(0,0,W,H);gx.filter="blur(16px)";gx.drawImage(c,0,0);
- return g.toDataURL("image/jpeg",.86)};
+ const blob=(cx,cy,rx,ry,a)=>{x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,rx,0,7);x.fill();x.restore()};
+ const stroke=(pts,w,a)=>{x.strokeStyle=`rgba(255,255,255,${a})`;x.lineWidth=w;x.lineCap="round";x.beginPath();x.moveTo(pts[0],pts[1]);x.bezierCurveTo(pts[2],pts[3],pts[4],pts[5],pts[6],pts[7]);x.stroke()};
+ if(kind===1){/* ringen boven en onder */
+  for(const cy of [-H*.46,H*1.46]){for(let k=0;k<6;k++){const rr=H*.56+k*12;x.strokeStyle=`rgba(255,255,255,${.75-k*.1})`;x.lineWidth=9-k*.9;x.beginPath();x.ellipse(W/2+(r()-.5)*24,cy,rr*1.55,rr,0,0,7);x.stroke()}}
+  blob(W/2,-25,W*.55,70,.95);blob(W/2,H+25,W*.55,70,.95);
+ }else{/* stromende vlakken langs de randen */
+  const n=3+Math.floor(r()*2);
+  for(let i=0;i<n;i++){const top=i%2===0?(kind===0):(kind!==0),y0=top?-14+r()*18:H+14-r()*18,y1=top?8+r()*24:H-8-r()*24;
+   stroke([-40,y0,W*.3,y1,W*.65,top?y0+12:y0-12,W+40,top?y1-8:y1+8],30+r()*24,.55+r()*.25)}
+  const cx=r()<.5?W*.9:W*.1;blob(cx,kind===0?H*.98:H*.02,170,85,1);blob(cx,kind===0?H*.85:H*.15,230,130,.4);
+  blob(r()*W,kind===0?-10:H+10,130,50,.8);blob(W-cx,kind===0?-5:H+5,120,60,.75);
+ }
+ blob(r()<.5?0:W,r()<.5?0:H,260,190,.22);
+ x.globalCompositeOperation="source-over";
+ const g=document.createElement("canvas");g.width=W;g.height=H;const gx=g.getContext("2d");gx.filter="blur(11px)";gx.drawImage(c,0,0);
+ const im=gx.getImageData(0,0,W,H),dd=im.data;
+ const st=[[0,[24,24,24]],[.1,[26,34,22]],[.22,[52,120,40]],[.36,[255,92,80]],[.5,[140,132,255]],[.66,[190,236,255]],[.8,[232,250,255]],[.92,[90,210,215]],[1,[40,190,195]]],L=[];
+ for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<st.length-2&&v>st[j+1][0])j++;const [a0,c0]=st[j],[a1,c1]=st[j+1],f=Math.min(1,Math.max(0,(v-a0)/(a1-a0)));L.push(c0.map((q,k)=>Math.round(q+(c1[k]-q)*f)))}
+ for(let i=0;i<dd.length;i+=4){const v=Math.min(255,dd[i]),cc=L[v];dd[i]=cc[0];dd[i+1]=cc[1];dd[i+2]=cc[2];dd[i+3]=255}
+ gx.filter="none";gx.putImageData(im,0,0);return g.toDataURL("image/jpeg",.9)};
 const RIBS=[0,1,2,3,4,5].map(ribbon);
 {const n=document.createElement("canvas");n.width=n.height=220;const nx=n.getContext("2d"),im=nx.createImageData(220,220);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}nx.putImageData(im,0,0);document.getElementById("grain").style.backgroundImage=`url(${n.toDataURL()})`}
 {const st0=document.getElementById("start"),im=document.createElement("img");im.className="rib";im.alt="";im.src=RIBS[2];st0.prepend(im)}

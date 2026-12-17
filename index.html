@@ -156,6 +156,7 @@ h1.rv,h2.rv{transform:none}
 .race .fill{border-radius:24px}
 .race b{font-size:30px}
 .race span{font-size:34px}
+.race.rows .row{grid-template-columns:minmax(0,1fr) auto}
 /* cards */
 .card{background:#fff;color:var(--ink);border-radius:32px;padding:34px 38px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 0 #14121a26}
 .card h2{font-size:44px}
@@ -775,17 +776,17 @@ const D={
   [
    "GI/Mamma",
    48,
-   91
-  ],
-  [
-   "Overstijgend/gyn/uro",
-   46,
    92
   ],
   [
+   "Overstijgend/gyn/uro",
+   48,
+   95
+  ],
+  [
    "Huid/long/overig",
-   50,
-   117
+   54,
+   118
   ]
  ],
  "tev": {
@@ -1224,10 +1225,10 @@ if(D.drivers.length){const R=D.drivers,mx=Math.max(...R.map(r=>Math.max(r[3],r[4
 if(D.subteams.length){const T=D.subteams,mx=Math.max(...T.map(t=>t[2]||t[1])),best=[...T].sort((a,b)=>a[1]-b[1])[0],spread=Math.max(...T.map(t=>t[1]))-best[1];
  add("Subteamrace",{bg:"var(--teal)",ink:"var(--ink)",t:`
  <p class="kick rv" ${d(.1)}>De subteamrace</p>
- <h2 class="rv" ${d(.2)} style="font-size:68px">${esc(best[0])} was net de snelste</h2>
+ <h2 class="rv" ${d(.2)} style="font-size:68px">${(()=>{const bs=T.filter(t=>t[1]===best[1]).map(t=>esc(t[0]));return bs.length>1?`${bs.slice(0,-1).join(", ")} en ${bs[bs.length-1]} waren het snelst`:`${bs[0]} was net de snelste`})()}</h2>
  <p class="rv" ${d(.3)}>Bij de mediaan scheelt het maar ${spread} dag${spread==1?"":"en"} tussen de subteams.</p>
- <p class="small rv" ${d(1.2)}>Doorlooptijd in dagen; getal = mediaan</p>`,
- v:`<div class="rows race">${T.map((t,i)=>`<div class="row rv" ${d(.4+i*.15)}><b>${esc(t[0])}</b><span>${t[1]}</span><div class="track"><div class="fill" style="width:${t[1]/mx*100}%;background:var(--ink);--d:${.6+i*.15}s"></div><div class="fill" style="width:${((t[2]||t[1])-t[1])/mx*100}%;background:#ffffff99;border-radius:0 24px 24px 0;--d:${.9+i*.15}s"></div></div></div>`).join("")}</div>
+ <p class="small rv" ${d(1.2)}>Doorlooptijd in dagen: mediaan / 75%</p>`,
+ v:`<div class="rows race">${T.map((t,i)=>`<div class="row rv" ${d(.4+i*.15)}><b>${esc(t[0])}</b><span style="width:auto;white-space:nowrap">${t[1]}<small style="font-size:22px;color:#cfcfcf"> / ${t[2]||"–"}</small></span><div class="track"><div class="fill" style="width:${t[1]/mx*100}%;background:var(--ink);--d:${.6+i*.15}s"></div><div class="fill" style="width:${((t[2]||t[1])-t[1])/mx*100}%;background:#ffffff99;border-radius:0 24px 24px 0;--d:${.9+i*.15}s"></div></div></div>`).join("")}</div>
  <div class="key rv" ${d(1.1)}><span><i style="background:var(--ink);border-radius:5px"></i>Mediaan (50%)</span><span><i style="background:#ffffff99;border-color:#ffffff99;border-radius:5px"></i>Tot 75%</span></div>`});}
 
 /* tevredenheid */

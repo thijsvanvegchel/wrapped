@@ -200,7 +200,9 @@ h1.rv,h2.rv{transform:none}
 /* ---- 2026-stijl: donker, korrel, gloeiende banden ---- */
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 .sl{background:#1b1b1d!important;--ink:var(--acc)}
-.L,.R{text-shadow:0 2px 18px #000a}
+.L,.R{text-shadow:0 1px 3px #000c,0 2px 18px #000a}
+.L::before,.R::before{content:"";position:absolute;inset:-40px -50px;z-index:-1;pointer-events:none;background:#1b1b1dd9;border-radius:80px;filter:blur(34px)}
+.R::before{background:#1b1b1db3}
 .sl::after{display:none}
 .rib{position:absolute;left:-6%;top:-6%;width:112%;height:112%;pointer-events:none;z-index:0}
 .rib.fx{transform:scaleX(-1)}
@@ -251,7 +253,7 @@ p{color:#e9e9e9}
 .now{top:44px;bottom:auto;left:50%;right:auto;transform:translate(-50%,-160%);background:#ffffff1c;backdrop-filter:blur(12px);border-radius:40px;opacity:0;transition:transform .5s cubic-bezier(.2,.9,.2,1.2),opacity .3s}
 .now.show{transform:translate(-50%,0);opacity:1}
 .now .eq{color:#fff}
-.nxt{position:absolute;left:40px;bottom:34px;z-index:6;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 19px Figtree;cursor:pointer}
+.nxt{position:absolute;left:24px;bottom:22px;z-index:6;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 19px Figtree;cursor:pointer}
 .nxt span{width:76px;height:76px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font-size:32px}
 .nxt:hover span{background:#ffffff33}
 /* heart */
@@ -286,7 +288,7 @@ p{color:#e9e9e9}
   <div class="brand" id="brand"></div>
   <div class="ctl"><button id="mute" aria-label="Geluid uit">♪</button><button id="fs" aria-label="Volledig scherm">⛶</button><button id="pp" aria-label="Pauzeer">❚❚</button></div>
   <div class="deck" id="deck"></div>
-  <button class="nxt" id="nxt" aria-label="Volgende slide" hidden><small>Volgende</small><span>→</span></button>
+  <button class="nxt" id="nxt" aria-label="Volgende slide" hidden><span>→</span></button>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now" aria-live="polite"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="nowt"></span></div>
   <section class="start" id="start">
@@ -311,7 +313,7 @@ const D={
   "Analisten zijn bij steeds meer onderwerpen betrokken",
   "Meer aandacht voor de langere termijn en de juiste prioritering"
  ],
- "afsluiter": "Bedankt voor een sterk jaar. Op naar 2027.",
+ "afsluiter": "Bedankt voor jullie inzet dit jaar!",
  "kern": [
   [
    "Aantal aanvragen",
@@ -682,17 +684,18 @@ const D={
  "status": [
   [
    "Opgelost",
-   0.59
+   0.72
   ],
   [
    "Actief",
-   0.33
+   0.17
   ],
   [
    "Geannuleerd",
-   0.08
+   0.11
   ]
  ],
+ "statusPeriode": "uit 2025 en 2026",
  "leveringen": [
   [
    "2021",
@@ -1023,7 +1026,7 @@ const D={
     "duur": 15
    },
    {
-    "slide": "Wat maakt het traag",
+    "slide": "Invloed op doorlooptijd",
     "titel": "Hey Jude",
     "artiest": "The Beatles",
     "bestand": "hey-jude.mp3",
@@ -1179,9 +1182,10 @@ if(D.synth.length){const Sy=D.synth,last=Sy[Sy.length-1],prev=Sy[Sy.length-2],m=
 /* status */
 if(D.status.length){const sc={opgelost:"var(--teal)",actief:"var(--pink)",geannuleerd:"#bdbdbd"},col=(n,i)=>sc[n.toLowerCase()]||PAL[i],top=[...D.status].sort((a,b)=>b[1]-a[1])[0];
  add("Status",{bg:"var(--blush)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Van alle aanvragen is</p>
+ <p class="kick rv" ${d(.1)}>Van alle aanvragen${D.statusPeriode?" "+esc(D.statusPeriode):""} is</p>
  <div class="big rv" ${d(.2)}><span data-n="${Math.round(top[1]*100)}">0</span>%</div>
- <h2 class="rv" ${d(.3)}>${esc(top[0].toLowerCase())}.</h2>`,
+ <h2 class="rv" ${d(.3)}>${esc(top[0].toLowerCase())}.</h2>
+ ${(()=>{const o=D.status.find(s=>/actief|open/i.test(s[0]));return o?`<p class="rv" ${d(.6)}>${Math.round(o[1]*100)}% staat nog open.</p>`:""})()}`,
  v:`<div class="stack rv" ${d(.45)} style="height:200px">${D.status.map((s,i)=>`<i style="flex:${s[1]};background:${col(s[0],i)};--d:${.6+i*.15}s"></i>`).join("")}</div>
  <div class="legend rv" ${d(1)} style="grid-template-columns:repeat(3,minmax(0,1fr))">${D.status.map((s,i)=>`<div><i style="background:${col(s[0],i)}"></i>${esc(s[0])} · ${Math.round(s[1]*100)}%</div>`).join("")}</div>`});}
 
@@ -1199,7 +1203,7 @@ if(D.leveringen.length){const L=D.leveringen,mx=Math.max(...L.map(x=>x[1])),last
  if(out.length)add("Wat viel op",{bg:"var(--tang)",ink:"var(--ink)",t:`
  <h2 class="rv" ${d(.1)} style="font-size:84px">Wat viel op?</h2>
  <p class="rv" ${d(.2)}>Deze kerncijfers vielen buiten de bandbreedte van eerdere jaren.</p>`,
- v:`<div class="outs">${out.slice(0,5).map((o,i)=>{const good=(o.w==="onder")===(String(o.k[4]).toLowerCase()==="ja");return `<div class="out rv" ${d(.35+i*.14)}><span class="ar" style="background:${good?"var(--teal)":"var(--pink)"}">${o.w==="boven"?"↑":"↓"}</span><div><b>${esc(o.k[0])}</b><small>${o.w==="boven"?"hoogste":"laagste"} eerder was ${nl(o.w==="boven"?o.k[3]:o.k[2])}${good?", mooi!":""}</small></div><span>${nl(o.k[1])}</span></div>`}).join("")}</div>`});}
+ v:`<div class="outs">${out.slice(0,5).map((o,i)=>{const good=(o.w==="onder")===(String(o.k[4]).toLowerCase()==="ja");return `<div class="out rv" ${d(.35+i*.14)}><span class="ar" style="background:${good?"var(--teal)":"var(--pink)"}">${o.w==="boven"?"↑":"↓"}</span><div><b>${esc(o.k[0])}</b><small>${o.w==="boven"?"hoogste":"laagste"} eerder was ${nl(o.w==="boven"?o.k[3]:o.k[2])}</small></div><span>${nl(o.k[1])}</span></div>`}).join("")}</div>`});}
 
 /* doorlooptijd */
 if(D.dl.p50[1]!=null){const [o5,n5]=D.dl.p50,[o7,n7]=D.dl.p75,vals=[o5,n5,o7,n7].filter(x=>x!=null),lo=Math.min(...vals)*.75,hi=Math.max(...vals)*1.06,p=x=>(x-lo)/(hi-lo)*100;
@@ -1207,15 +1211,15 @@ if(D.dl.p50[1]!=null){const [o5,n5]=D.dl.p50,[o7,n7]=D.dl.p75,vals=[o5,n5,o7,n7]
  add("Doorlooptijd",{bg:"var(--ink)",ink:"#fff",t:`
  <p class="kick rv" ${d(.1)}>De helft van alle aanvragen was geleverd binnen</p>
  <div class="big rv" ${d(.2)} style="color:var(--lemon)"><span data-n="${n5}">0</span></div>
- <h2 class="rv" ${d(.3)}>dagen. Dat waren er ${o5}.</h2>
+ <h2 class="rv" ${d(.3)}>dagen. Dat waren er ${o5} in ${D.jaar-1}.</h2>
  <p class="rv" ${d(1.1)}>Doorlooptijden blijven dalen: ${o5-n5} dagen sneller.</p>`,
  v:`<div class="db" style="gap:50px">${dump("Mediaan (50%)",o5,n5,.5)}${dump("Driekwart (75%)",o7,n7,.7)}</div>
  <div class="key rv" ${d(1)} style="margin-top:30px"><span><i style="border-color:#fff"></i>Vorige meting</span><span><i style="background:var(--lemon);border-color:var(--lemon)"></i>Nu</span></div>`});}
 
 /* traag */
 if(D.drivers.length){const R=D.drivers,mx=Math.max(...R.map(r=>Math.max(r[3],r[4])))*1.12,p=x=>x/mx*100,worst=[...R].sort((a,b)=>b[3]/b[4]-a[3]/a[4])[0],ratio=worst[3]/worst[4];
- add("Wat maakt het traag",{bg:"var(--pink)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Wat maakt een aanvraag traag?</p>
+ add("Invloed op doorlooptijd",{bg:"var(--pink)",ink:"var(--ink)",t:`
+ <p class="kick rv" ${d(.1)}>Wat heeft invloed op de doorlooptijd?</p>
  <h2 class="rv" ${d(.2)} style="font-size:72px">Met ${esc(worst[0].toLowerCase())} duurt het ${nl(ratio,1).replace(/,0$/,"")}× zo lang</h2>
  <div class="key rv" ${d(1)}><span><i style="background:var(--ink)"></i>Eerste groep (ja, nieuw, standaard)</span><span><i style="background:#fff"></i>Tweede groep</span></div>
  <p class="small rv" ${d(1.1)}>Mediaan in dagen</p>`,

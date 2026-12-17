@@ -4,7 +4,7 @@ Geanimeerd jaaroverzicht in 16:9, voor op het grote scherm.
 
 ## Zo gebruik je het
 
-1. Zet de mp3-bestanden in de map `muziek/`. Welk bestand bij welke slide hoort, staat in de Excel-lijst op het tabblad **Muziek per slide** (15 fragmenten; Type instelling, Soorten aanvragen en Status zijn stil).
+1. Zet de mp3-bestanden in de map `muziek/`. Welk bestand bij welke slide hoort, staat in de Excel-lijst op het tabblad **Muziek per slide** (15 fragmenten; Type instelling, Soorten aanvragen en Synthetische data zijn stil).
 2. Open `index.html` in Chrome of Edge (dubbelklik, of via GitHub Pages).
 3. Klik **Start presentatie**. Druk op **F** voor volledig scherm.
 

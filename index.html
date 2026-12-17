@@ -659,81 +659,8 @@ const D={
    542
   ]
  ],
- "intlOrg": [
-  [
-   "AstraZeneca",
-   3
-  ],
-  [
-   "London School of Hygiene and Tropical Medicine",
-   3
-  ],
-  [
-   "Elypta AB",
-   2
-  ],
-  [
-   "German Cancer Research Center (DKFZ)",
-   2
-  ],
-  [
-   "Karolinska Institutet",
-   2
-  ],
-  [
-   "Mayo Clinic",
-   2
-  ],
-  [
-   "University of Liège",
-   2
-  ],
-  [
-   "UZ Brussel",
-   2
-  ],
-  [
-   "Aarhus Universitet",
-   1
-  ],
-  [
-   "Arbeitsgemeinschaft Deutscher Tumorzentren",
-   1
-  ],
-  [
-   "Belgian Cancer Registry",
-   1
-  ],
-  [
-   "BeOne Medicines",
-   1
-  ],
-  [
-   "BML Munjal University",
-   1
-  ],
-  [
-   "Celvion Therapeutics",
-   1
-  ],
-  [
-   "Centre for Genomic Regulation (CRG)",
-   1
-  ],
-  [
-   "De La Salle University",
-   1
-  ],
-  [
-   "ElmediX",
-   1
-  ],
-  [
-   "EORTC",
-   1
-  ]
- ],
- "intlPeriode": "sinds 2024",
+ "intlOrg": [],
+ "intlPeriode": "2025–2026",
  "synth": [
   [
    "2023",
@@ -1238,7 +1165,7 @@ if(D.intl.length){const I=D.intl,lastI=I[I.length-1],firstI=I[0],x=firstI[1]?las
  <div class="big rv" ${d(.2)} data-n="${lastI[1]}">0</div>
  <h2 class="rv" ${d(.3)}>internationale aanvragen in ${esc(lastI[0])}</h2>
  <p class="rv" ${d(.5)}>${x>=1.5?`${nl(x,1).replace(",0","")}× zoveel als in ${esc(firstI[0])}. `:lastI[1]>firstI[1]?`${lastI[1]-firstI[1]} meer dan in ${esc(firstI[0])}. `:""}${nl(lastI[1]/(lastI[1]+lastI[2])*100)}% van alle aanvragen.</p>`,
- v:lst||""});}
+ v:lst||(()=>{const m=Math.max(...I.map(a=>a[1]),1);return `<div class="cols" style="--m:${I.length};height:480px;max-width:520px">${I.map((a,i)=>`<div class="co${i===I.length-1?" pk":""}"><em>${a[1]}</em><i style="height:${a[1]/m*84}%;--d:${.4+i*.1}s"></i><small>${esc(a[0])}</small></div>`).join("")}</div>`})()});}
 
 /* synthetisch */
 if(D.synth.length){const Sy=D.synth,last=Sy[Sy.length-1],prev=Sy[Sy.length-2],m=Math.max(...Sy.map(a=>a[1]),1);

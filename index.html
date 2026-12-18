@@ -368,6 +368,7 @@ const D={
  ],
  "woord": "Wat ben ik trots op jullie. Er kwamen meer aanvragen binnen dan ooit, en toch leverden we sneller. Dat lukt alleen omdat jullie elkaar helpen, scherp blijven op kwaliteit en weten voor wie we het doen. Dank jullie wel.",
  "afzender": "Thijs",
+ "duurIntro": 15,
  "kern": [
   [
    "Aantal aanvragen",
@@ -1005,7 +1006,7 @@ const D={
     "artiest": "BLACKPINK",
     "bestand": "ddu-du-ddu-du.mp3",
     "start": 0.0,
-    "duur": 20
+    "duur": 15
    },
    {
     "slide": "Aantal aanvragen",
@@ -1400,6 +1401,7 @@ const liveDraw=now=>{if(!lf||!LUT||reduce)return;if(now-llast<40)return;llast=no
   u=u<0?0:u>W-1?W-1:u;v=v<0?0:v>H-1?H-1:v;const c=LUT[lf[(v|0)*W+(u|0)]];d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}}
  lx.putImageData(lim,0,0)};
 
+if(D.duurIntro&&S[0]&&S[0].name==="Intro")DURS[0]=D.duurIntro*1000;
 /* ---------- tempo: animaties verdelen over de tijd van de slide ---------- */
 slides.forEach((s,i)=>{const items=[];let mx=0;for(const e of s.querySelectorAll("*"))for(const v of ["--d","--wd"]){const x=parseFloat(e.style.getPropertyValue(v));if(!isNaN(x)){items.push([e,v,x]);if(x>mx)mx=x}}
  const tgt=Math.max(1,DURS[i]/1000*.6-1.5),f=mx>0?Math.min(8,Math.max(1,tgt/mx)):1;

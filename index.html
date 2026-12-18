@@ -1155,7 +1155,8 @@ const kA=K(/^aantal aanvragen/i),kL=K(/leveringen/i);
 add("Intro",{bg:"var(--blue)",ink:"#fff",deco:`<div class="blob" style="width:420px;height:420px;left:-190px;bottom:-230px;background:var(--lemon)"></div><div class="blob" style="width:640px;height:640px;right:-200px;top:-170px;background:var(--pink)"></div>`,t:`
  <p class="kick rv" ${d(.1)}>Jaaroverzicht</p>
  <h1 class="rv" ${d(.15)}>${esc(D.team)} in ${D.jaar}</h1>
- <p class="rv" ${d(.4)}>Dit was ons jaar in cijfers.</p>`,
+ <p class="rv" ${d(.4)}>Dit was ons jaar in cijfers.</p>
+ <p class="rv small" ${d(.6)} style="font-size:22px;color:#cfcfcf">♪ met muziek uit onze teamoverleggen</p>`,
  v:`<div class="wat">${D.watKop?`<p class="kick rv" ${d(.6)}>Wat doen wij eigenlijk?</p><h2 class="rv" ${d(.7)} style="font-size:46px">${esc(D.watKop)}</h2>`:""}${D.watTekst?`<p class="rv" ${d(1)} style="font-size:22px">${esc(D.watTekst)}</p>`:""}${D.stappen.length?`<ol class="steps">${D.stappen.map((s,i)=>`<li class="rv" ${d(1.4+i*.5)}><span>${i+1}</span><b>${esc(s)}</b></li>`).join("")}</ol>`:""}</div>`});}
 
 /* aanvragen */

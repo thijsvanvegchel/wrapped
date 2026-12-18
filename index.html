@@ -1337,9 +1337,9 @@ songs.forEach(probe);drawSongs();
 const take=fl=>{for(const f of fl){const nf=norm(f.name);for(const s of songs){if((s.bestand&&norm(s.bestand)===nf)||(s.titel&&nf.includes(norm(s.titel)))){if(s.url)URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(f);s.ok=null;s.audio=null;probe(s)}}}};
 const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();a._f=(a._f||0)+1;const id=a._f;const st=()=>{if(a._f!==id)return;const p=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)requestAnimationFrame(st);else if(done)done()};requestAnimationFrame(st)};
 const nowEl=document.getElementById("now"),nowT=document.getElementById("nowt");
-function stopSong(){clearTimeout(stopT);const s=curSong;curSong=null;nowEl.classList.remove("show","playing");if(s&&s.audio){const a=s.audio;fade(a,0,400,()=>a.pause())}}
+function stopSong(){clearTimeout(stopT);const s=curSong;curSong=null;nowEl.classList.remove("show","playing");if(s&&s.audio){const a=s.audio;a._f=(a._f||0)+1;a.pause();a.volume=0}}
 function playSong(s){stopSong();if(!s||!s.ok||!s.audio)return;curSong=s;const a=s.audio;a.muted=muted;a.pause();try{a.currentTime=s.start}catch(e){}a.volume=0;
- a.play().then(()=>fade(a,.9,500)).catch(()=>{});
+ const go2=()=>{if(curSong!==s)return;a.play().then(()=>fade(a,.9,250)).catch(()=>{})};if(a.seeking)a.addEventListener("seeked",go2,{once:true});else go2();
  stopT=setTimeout(()=>{if(curSong===s){fade(a,0,1000,()=>{a.pause();if(curSong===s){curSong=null;nowEl.classList.remove("show","playing")}})}},Math.max(0,s.duur*1000-1000));
  nowT.innerHTML=`${esc(s.titel||s.bestand)}${s.artiest?` <small>${esc(s.artiest)}</small>`:""}`;nowEl.classList.add("show");nowEl.classList.toggle("playing",!muted)}
 function music(i){const s=songs.find(x=>x.idx===i);if(s)playSong(s);else stopSong()}
@@ -1353,13 +1353,14 @@ function count(sl){for(const e of sl.querySelectorAll("[data-n]")){const to=+e.d
  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1;e.textContent=nl(to*(1-(1-p)**3),dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
 function activate(i){if(i===cur||i<0||i>=S.length)return;cur=i;el=0;stage.style.setProperty("--chrome",S[i].ink);
  slides.forEach((s,j)=>s.classList.toggle("on",j===i&&started));bars.forEach((b,j)=>b.style.width=j<i?"100%":"0%");if(started){count(slides[i]);music(i)}}
-function go(i){i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*SW,behavior:reduce?"auto":"smooth"});activate(i)}
+let progT=0;
+function go(i){i=Math.max(0,Math.min(S.length-1,i));progT=performance.now();deck.scrollTo({left:i*SW,behavior:reduce?"auto":"smooth"});activate(i)}
 const waiting=()=>!started||paused||(S[cur].quiz&&!S[cur].done)||S[cur].end;
 function tick(t){const dt=t-last;last=t;
  if(cur>=0&&!waiting()){el+=dt;const T=DURS[cur];bars[cur].style.width=Math.min(100,el/T*100)+"%";if(el>=T)go(cur+1)}
  if(cur>=0&&S[cur].end)bars[cur].style.width="100%";requestAnimationFrame(tick)}
 let st;
-deck.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>activate(Math.round(deck.scrollLeft/SW)),90)});
+deck.addEventListener("scroll",()=>{if(performance.now()-progT>900){const i=Math.round(deck.scrollLeft/SW);if(i!==cur)activate(i)}clearTimeout(st);st=setTimeout(()=>activate(Math.round(deck.scrollLeft/SW)),90)});
 deck.addEventListener("click",e=>{if(e.target.closest("button"))return;const r=deck.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)});
 const startEl=document.getElementById("start");
 const fsBtn=document.getElementById("fs");

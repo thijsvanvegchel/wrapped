@@ -308,6 +308,7 @@ p{color:#e9e9e9}
 .on .L,.on .R{animation:kb var(--kb,10s) ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.on .L,.on .R{animation:none}}
+.rib.live{image-rendering:auto}
 </style>
 </head>
 <body>
@@ -1287,6 +1288,7 @@ const PC={"var(--blue)":["var(--lemon)","var(--pink)"],"var(--lemon)":["var(--pi
 const parts=bg=>{const c=PC[bg]||["#fff","#fff"];let o="";for(let i=0;i<5;i++){o+=`<svg class="pt" viewBox="0 0 20 20" aria-hidden="true" style="--x:${i%2?96.5:1.5}%;--y:${(16+rnd()*74).toFixed(0)}%;--s:${(14+rnd()*14).toFixed(0)}px;--t:${(3+rnd()*4).toFixed(1)}s;fill:${c[i%2]}">${SH[Math.floor(rnd()*SH.length)]}</svg>`}return o};
 const deck=document.getElementById("deck"),segs=document.getElementById("segs"),stage=document.getElementById("stage");
 const ACC={"var(--blue)":"#b4aeff","var(--lemon)":"#d6f58a","var(--pink)":"#ff9a8b","var(--ink)":"#ff9a8b","var(--tang)":"#ffb98a","var(--teal)":"#8ff0cf","var(--blush)":"#ffa3d1"};
+const FIELDS=[];let LUT=null;
 const ribbon=(sd)=>{let s=sd*9301+49297;const r=()=>(s=s*16807%2147483647)/2147483647;const W=400,H=225;
  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
  const kind=sd%3;
@@ -1308,6 +1310,7 @@ const ribbon=(sd)=>{let s=sd*9301+49297;const r=()=>(s=s*16807%2147483647)/21474
  const im=gx.getImageData(0,0,W,H),dd=im.data;
  const st=[[0,[24,24,24]],[.1,[26,34,22]],[.22,[52,120,40]],[.36,[255,92,80]],[.5,[140,132,255]],[.66,[190,236,255]],[.8,[232,250,255]],[.92,[90,210,215]],[1,[40,190,195]]],L=[];
  for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<st.length-2&&v>st[j+1][0])j++;const [a0,c0]=st[j],[a1,c1]=st[j+1],f=Math.min(1,Math.max(0,(v-a0)/(a1-a0)));L.push(c0.map((q,k)=>Math.round(q+(c1[k]-q)*f)))}
+ const fld=new Uint8Array(W*H);for(let i=0,j=0;i<dd.length;i+=4,j++)fld[j]=Math.min(255,dd[i]);FIELDS[sd]=fld;LUT=L;
  for(let i=0;i<dd.length;i+=4){const v=Math.min(255,dd[i]),cc=L[v];dd[i]=cc[0];dd[i+1]=cc[1];dd[i+2]=cc[2];dd[i+3]=255}
  gx.filter="none";gx.putImageData(im,0,0);return g.toDataURL("image/jpeg",.9)};
 const RIBS=[0,1,2,3,4,5].map(ribbon);
@@ -1323,7 +1326,7 @@ segs.innerHTML=S.map(()=>`<div class="seg"><i></i></div>`).join("");
 const slides=[...deck.children],bars=[...segs.querySelectorAll("i")];
 const DURS=slides.map(s=>{let w=0;const tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);while(tw.nextNode())w+=tw.currentNode.nodeValue.trim().split(/\s+/).filter(Boolean).length;return Math.round(Math.min(22000,Math.max(6000,2000+w*280)))});
 let SW=1600,SHt=900,portrait=null;
-const fit=()=>{const p=innerWidth/innerHeight<.9,h=p?Math.round(Math.min(2000,Math.max(1400,900*innerHeight/innerWidth))):900;if(p!==portrait||h!==SHt){const flip=p!==portrait;portrait=p;SW=p?900:1600;SHt=h;document.documentElement.classList.toggle("portrait",p);stage.style.setProperty("--W",SW+"px");stage.style.setProperty("--H",SHt+"px");if(flip)fitH()}stage.style.setProperty("--k",Math.min(innerWidth/SW,innerHeight/SHt))};fit();addEventListener("resize",()=>{fit();deck.scrollTo({left:Math.max(cur,0)*SW})});
+const fit=()=>{const p=innerWidth/innerHeight<.9,h=p?Math.round(Math.min(2000,Math.max(1400,900*innerHeight/innerWidth))):900;if(p!==portrait||h!==SHt){const flip=p!==portrait;portrait=p;SW=p?900:1600;SHt=h;document.documentElement.classList.toggle("portrait",p);stage.style.setProperty("--W",SW+"px");stage.style.setProperty("--H",SHt+"px");if(flip)fitH()}stage.style.setProperty("--k",Math.min(innerWidth/SW,innerHeight/SHt));try{if(cur>=0)liveSetup(cur)}catch(e){}};fit();addEventListener("resize",()=>{fit();deck.scrollTo({left:Math.max(cur,0)*SW})});
 
 /* ---------- muziek ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -1349,6 +1352,21 @@ function music(i){const s=songs.find(x=>x.idx===i);if(s)playSong(s);else stopSon
 const muteBtn=document.getElementById("mute");
 muteBtn.addEventListener("click",()=>{muted=!muted;for(const s of songs)if(s.audio)s.audio.muted=muted;muteBtn.style.opacity=muted?.45:1;muteBtn.setAttribute("aria-label",muted?"Geluid aan":"Geluid uit");nowEl.classList.toggle("playing",!muted&&!!curSong)});
 
+/* ---------- lavalamp: de achtergrond van de actieve slide golft zacht ---------- */
+const live=document.createElement("canvas");live.className="rib live";live.setAttribute("aria-hidden","true");
+const lx=live.getContext("2d");let lim=null,lf=null,lt0=performance.now(),llast=0;
+const liveSetup=i=>{if(reduce)return;const s=slides[i];lf=FIELDS[i%RIBS.length];live.classList.toggle("fx",i%2===1);s.insertBefore(live,s.querySelector(".L"));
+ const a=SW/SHt,LW=a>=16/9?320:Math.round(180*a),LH=a>=16/9?Math.round(320/a):180;if(live.width!==LW||live.height!==LH){live.width=LW;live.height=LH;lim=null}};
+const liveDraw=now=>{if(!lf||!LUT||reduce)return;if(now-llast<40)return;llast=now;const t=(now-lt0)/1000,LW=live.width,LH=live.height,W=400,H=225;
+ if(!lim)lim=lx.createImageData(LW,LH);const d=lim.data,fx=Math.min(1,LW/LH/(16/9)),fy=Math.min(1,(16/9)/(LW/LH)),u0=W*(.5-fx/2),v0=H*(.5-fy/2),su=W*fx/LW,sv=H*fy/LH;
+ const cx1=new Float32Array(LW),cx2=new Float32Array(LW),ry1=new Float32Array(LH),ry2=new Float32Array(LH);
+ for(let x=0;x<LW;x++){const uu=u0+x*su;cx1[x]=uu+4*Math.sin(uu*.021-t*.31);cx2[x]=6*Math.sin(uu*.027+t*.38)}
+ for(let y=0;y<LH;y++){const vv=v0+y*sv;ry1[y]=7*Math.sin(vv*.032+t*.45);ry2[y]=vv+3*Math.sin(vv*.05-t*.52)}
+ for(let y=0,k=0;y<LH;y++){const a1=ry1[y],a2=ry2[y];for(let x=0;x<LW;x++,k+=4){
+  let u=cx1[x]+a1,v=a2+cx2[x];
+  u=u<0?0:u>W-1?W-1:u;v=v<0?0:v>H-1?H-1:v;const c=LUT[lf[(v|0)*W+(u|0)]];d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}}
+ lx.putImageData(lim,0,0)};
+
 /* ---------- tempo: animaties verdelen over de tijd van de slide ---------- */
 slides.forEach((s,i)=>{const items=[];let mx=0;for(const e of s.querySelectorAll("*"))for(const v of ["--d","--wd"]){const x=parseFloat(e.style.getPropertyValue(v));if(!isNaN(x)){items.push([e,v,x]);if(x>mx)mx=x}}
  const tgt=Math.max(1,DURS[i]/1000*.6-1.5),f=mx>0?Math.min(8,Math.max(1,tgt/mx)):1;
@@ -1359,12 +1377,12 @@ const pp=document.getElementById("pp"),reduce=matchMedia("(prefers-reduced-motio
 let cur=-1,el=0,paused=false,started=false,last=performance.now();
 function count(sl){for(const e of sl.querySelectorAll("[data-n]")){const to=+e.dataset.n,dec=+(e.dataset.dec||0),t0=performance.now(),dur=reduce?0:2600;
  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1;e.textContent=nl(to*(1-(1-p)**3),dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
-function activate(i){if(i===cur||i<0||i>=S.length)return;cur=i;el=0;stage.style.setProperty("--chrome",S[i].ink);
+function activate(i){if(i===cur||i<0||i>=S.length)return;cur=i;el=0;liveSetup(i);stage.style.setProperty("--chrome",S[i].ink);
  slides.forEach((s,j)=>s.classList.toggle("on",j===i&&started));bars.forEach((b,j)=>b.style.width=j<i?"100%":"0%");if(started){count(slides[i]);music(i)}}
 let progT=0;
 function go(i){i=Math.max(0,Math.min(S.length-1,i));progT=performance.now();deck.scrollTo({left:i*SW,behavior:reduce?"auto":"smooth"});activate(i)}
 const waiting=()=>!started||paused||(S[cur].quiz&&!S[cur].done)||S[cur].end;
-function tick(t){const dt=t-last;last=t;
+function tick(t){const dt=t-last;last=t;liveDraw(t);
  if(cur>=0&&!waiting()){el+=dt;const T=DURS[cur];bars[cur].style.width=Math.min(100,el/T*100)+"%";if(el>=T)go(cur+1)}
  if(cur>=0&&S[cur].end)bars[cur].style.width="100%";requestAnimationFrame(tick)}
 let st;

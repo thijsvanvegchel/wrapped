@@ -325,6 +325,11 @@ p{color:#e9e9e9}
 .wat .steps span{width:56px;height:56px;font-size:24px}
 .wat .steps::before{left:27px}
 .wat .steps b{font-size:26px}
+.ww{opacity:0;display:inline-block;transform:translateY(10px)}
+.on .ww{animation:wwin 1.1s ease-out both;animation-delay:var(--ww)}
+@keyframes wwin{to{opacity:1;transform:none}}
+p.sign.ww{display:block}
+@media(prefers-reduced-motion:reduce){.ww{opacity:1;transform:none}.on .ww{animation:none}}
 </style>
 </head>
 <body>
@@ -1329,9 +1334,8 @@ if(D.prijzen.length)add("Prijzen",{bg:"var(--pink)",ink:"var(--ink)",t:`
 
 /* persoonlijk woord */
 if(D.woord)add("Persoonlijk woord",{bg:"var(--blush)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Een persoonlijk woord</p>
- <blockquote class="woord rv" ${d(.3)}>“${esc(D.woord)}”</blockquote>
- ${D.afzender?`<p class="rv sign" ${d(.8)}>${esc(D.afzender)}</p>`:""}`});
+ <blockquote class="woord">${(()=>{const ws=("“"+D.woord+"”").split(/\s+/).filter(Boolean),step=Math.min(.32,Math.max(.14,9/ws.length));return ws.map((w,i)=>`<span class="ww" style="--ww:${(.4+i*step).toFixed(2)}s">${esc(w)}</span>`).join(" ")})()}</blockquote>
+ ${D.afzender?`<p class="sign ww" style="--ww:${(.8+Math.min(.32,Math.max(.14,9/D.woord.split(/\s+/).length))*(D.woord.split(/\s+/).length+2)).toFixed(2)}s">${esc(D.afzender)}</p>`:""}`});
 
 if(S.length){S.forEach(s=>s.end=0);S[S.length-1].end=1}
 

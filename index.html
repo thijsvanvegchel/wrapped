@@ -1088,19 +1088,10 @@ const D={
     "stop": false
    },
    {
-    "slide": "Invloed op doorlooptijd",
+    "slide": "Synthetische data",
     "titel": "Hey Jude",
     "artiest": "The Beatles",
     "bestand": "hey-jude.mp3",
-    "start": 0.0,
-    "duur": 15,
-    "stop": false
-   },
-   {
-    "slide": "Synthetische data",
-    "titel": "Pompeii",
-    "artiest": "Bastille",
-    "bestand": "bastille.mp3",
     "start": 0.0,
     "duur": 15,
     "stop": false
@@ -1288,14 +1279,6 @@ if(D.dl.p50[1]!=null){const [o5,n5]=D.dl.p50,[o7,n7]=D.dl.p75,vals=[o5,n5,o7,n7]
   <div class="dbar"><small>${y0}</small><div class="track"><div class="fill" style="width:${o/mx*100}%;background:#ffffff40;--d:${dl+.2}s"></div></div><span>${o}</span></div>
   <div class="dbar"><small>${D.jaar}</small><div class="track"><div class="fill" style="width:${n/mx*100}%;background:linear-gradient(90deg,#ff4d5e,#ff9a3c,#ffe14a,#3fd46f,#2f8bff);--d:${dl+.45}s"></div></div><span style="color:var(--acc)">${n}</span></div></div>`;
   return `<div class="dgrps">${grp("De helft van de aanvragen klaar binnen",o5,n5,.5)}${grp("Driekwart van de aanvragen klaar binnen",o7,n7,.8)}</div><p class="small rv" ${d(1.2)}>In dagen</p>`})()});}
-
-/* traag */
-if(D.drivers.length){const R=D.drivers,mx=Math.max(...R.map(r=>Math.max(r[3],r[4])))*1.12,p=x=>x/mx*100,worst=[...R].sort((a,b)=>b[3]/b[4]-a[3]/a[4])[0],ratio=worst[3]/worst[4];
- add("Invloed op doorlooptijd",{bg:"var(--pink)",ink:"var(--ink)",t:`
- <h2 class="rv" ${d(.1)} style="font-size:68px">Wat heeft invloed op de doorlooptijd?</h2>
- <div class="key rv" ${d(1)}><span><i style="background:var(--ink)"></i>Eerste groep (ja, nieuw, standaard)</span><span><i style="background:#fff"></i>Tweede groep</span></div>
- <p class="small rv" ${d(1.1)}>Mediaan in dagen</p>`,
- v:`<div class="db">${R.map((r,i)=>{const a=Math.min(r[3],r[4]),b=Math.max(r[3],r[4]);return `<div class="dr rv" ${d(.35+i*.12)}><b>${esc(r[0])}: ${esc(r[1])} of ${esc(r[2])}</b><div class="dt"><div class="l" style="left:${p(a)}%;width:${p(b)-p(a)}%;--d:${.6+i*.12}s"></div><div class="p" style="left:${p(r[4])}%;background:#fff"><small>${r[4]}</small></div><div class="p" style="left:${p(r[3])}%;background:var(--ink)"><small>${r[3]}</small></div></div></div>`}).join("")}</div>`});}
 
 /* tevredenheid */
 {const t=D.tev,n=t.n.reduce((a,b)=>a+b,0);

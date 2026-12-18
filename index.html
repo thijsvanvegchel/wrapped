@@ -52,11 +52,11 @@ p{margin:0;max-width:24em}
 /* reveal */
 .rv{opacity:0;transform:translateY(36px)}
 h1.rv,h2.rv{transform:none}
-.on .rv{animation:up .75s cubic-bezier(.2,.9,.2,1.2) both;animation-delay:var(--d,0s)}
+.on .rv{animation:up 1.2s cubic-bezier(.2,.9,.2,1.1) both;animation-delay:var(--d,0s)}
 @keyframes up{to{opacity:1;transform:none}}
 .wo{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin-bottom:-.1em}
 .w{display:inline-block;transform:translateY(115%) rotate(8deg)}
-.on .w{animation:wup .65s cubic-bezier(.2,.9,.2,1.15) both;animation-delay:var(--wd)}
+.on .w{animation:wup 1s cubic-bezier(.2,.9,.2,1.1) both;animation-delay:var(--wd)}
 @keyframes wup{to{transform:none}}
 /* decoration */
 .topo{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none;color:inherit;opacity:.2}
@@ -92,7 +92,7 @@ h1.rv,h2.rv{transform:none}
 .co{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
 .co i{display:block;width:100%;border-radius:12px 12px 4px 4px;background:#ffffff59;transform-origin:bottom;transform:scaleY(0)}
 .co.pk i{background:var(--lemon)}
-.on .co i{animation:rise .9s cubic-bezier(.2,.9,.2,1.15) both;animation-delay:var(--d)}
+.on .co i{animation:rise 1.6s cubic-bezier(.2,.9,.2,1.15) both;animation-delay:var(--d)}
 .co small{font-size:20px;opacity:.85;white-space:nowrap}
 .co em{font:700 22px Figtree;font-style:normal;white-space:nowrap}
 .key{display:flex;gap:28px;font-size:20px;flex-wrap:wrap}
@@ -101,7 +101,7 @@ h1.rv,h2.rv{transform:none}
 /* grid100 */
 .grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px;width:100%;max-width:640px}
 .grid100 i{aspect-ratio:1;border-radius:7px;transform:scale(0)}
-.on .grid100 i{animation:pop .4s cubic-bezier(.2,.9,.2,1.4) both;animation-delay:var(--d)}
+.on .grid100 i{animation:pop .7s cubic-bezier(.2,.9,.2,1.4) both;animation-delay:var(--d)}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;font-size:22px}
 .legend div{display:flex;gap:12px;align-items:center}
 .legend i{width:22px;height:22px;border-radius:6px;flex:none}
@@ -122,7 +122,7 @@ h1.rv,h2.rv{transform:none}
 /* stack */
 .stack{display:flex;height:150px;border-radius:24px;overflow:hidden;gap:5px}
 .stack i{height:100%;transform-origin:left;transform:scaleX(0)}
-.on .stack i{animation:grow .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
+.on .stack i{animation:grow 1.6s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
 .tl{display:flex;flex-direction:column;gap:16px}
 .tl div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:18px;align-items:center}
 .tl i{width:28px;height:28px;border-radius:8px;border:1px solid #ffffff33}
@@ -140,7 +140,7 @@ h1.rv,h2.rv{transform:none}
 .dr b{font-size:26px;display:block;margin-bottom:6px}
 .dt{position:relative;height:56px}
 .dt .l{position:absolute;top:22px;height:7px;background:var(--ink);border-radius:4px;transform-origin:left;transform:scaleX(0)}
-.on .dt .l{animation:grow .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
+.on .dt .l{animation:grow 1.4s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
 .dt .p{position:absolute;top:8px;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:5px solid var(--ink)}
 .dt .p small{position:absolute;top:36px;left:50%;transform:translateX(-50%);font:700 22px Figtree;white-space:nowrap}
 /* bars */
@@ -150,7 +150,7 @@ h1.rv,h2.rv{transform:none}
 .row span{font:500 24px Figtree,sans-serif;white-space:nowrap;text-align:right}
 .track{grid-column:1/-1;height:16px;border-radius:8px;background:#ffffff1f;overflow:hidden;display:flex}
 .fill{height:100%;border-radius:8px;transform-origin:left;transform:scaleX(0)}
-.on .fill{animation:grow 1s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
+.on .fill{animation:grow 1.8s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d)}
 .race{gap:30px}
 .race .track{height:48px;border-radius:24px;background:#00000014}
 .race .fill{border-radius:24px}
@@ -305,6 +305,9 @@ p{color:#e9e9e9}
 .portrait .start h1{font-size:96px!important}
 .portrait .vinyl{width:300px;height:300px}
 .portrait .L::before,.portrait .R::before{inset:-30px -40px}
+.on .L,.on .R{animation:kb var(--kb,10s) ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.on .L,.on .R{animation:none}}
 </style>
 </head>
 <body>
@@ -1346,10 +1349,15 @@ function music(i){const s=songs.find(x=>x.idx===i);if(s)playSong(s);else stopSon
 const muteBtn=document.getElementById("mute");
 muteBtn.addEventListener("click",()=>{muted=!muted;for(const s of songs)if(s.audio)s.audio.muted=muted;muteBtn.style.opacity=muted?.45:1;muteBtn.setAttribute("aria-label",muted?"Geluid aan":"Geluid uit");nowEl.classList.toggle("playing",!muted&&!!curSong)});
 
+/* ---------- tempo: animaties verdelen over de tijd van de slide ---------- */
+slides.forEach((s,i)=>{const items=[];let mx=0;for(const e of s.querySelectorAll("*"))for(const v of ["--d","--wd"]){const x=parseFloat(e.style.getPropertyValue(v));if(!isNaN(x)){items.push([e,v,x]);if(x>mx)mx=x}}
+ const tgt=Math.max(1,DURS[i]/1000*.6-1.5),f=mx>0?Math.min(8,Math.max(1,tgt/mx)):1;
+ for(const [e,v,x] of items)e.style.setProperty(v,(x*f).toFixed(2)+"s");s.style.setProperty("--kb",(DURS[i]/1000).toFixed(1)+"s")});
+
 /* ---------- motor ---------- */
 const pp=document.getElementById("pp"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cur=-1,el=0,paused=false,started=false,last=performance.now();
-function count(sl){for(const e of sl.querySelectorAll("[data-n]")){const to=+e.dataset.n,dec=+(e.dataset.dec||0),t0=performance.now(),dur=reduce?0:1400;
+function count(sl){for(const e of sl.querySelectorAll("[data-n]")){const to=+e.dataset.n,dec=+(e.dataset.dec||0),t0=performance.now(),dur=reduce?0:2600;
  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1;e.textContent=nl(to*(1-(1-p)**3),dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
 function activate(i){if(i===cur||i<0||i>=S.length)return;cur=i;el=0;stage.style.setProperty("--chrome",S[i].ink);
  slides.forEach((s,j)=>s.classList.toggle("on",j===i&&started));bars.forEach((b,j)=>b.style.width=j<i?"100%":"0%");if(started){count(slides[i]);music(i)}}

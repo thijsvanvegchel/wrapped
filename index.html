@@ -1011,7 +1011,7 @@ const D={
    {
     "slide": "Aantal aanvragen",
     "titel": "Ordinary",
-    "artiest": "",
+    "artiest": "Alex Warren",
     "bestand": "ordinary.mp3",
     "start": 0.0,
     "duur": 15
@@ -1019,7 +1019,7 @@ const D={
    {
     "slide": "Status",
     "titel": "I Just Might",
-    "artiest": "",
+    "artiest": "Bruno Mars",
     "bestand": "i-just-might.mp3",
     "start": 0.0,
     "duur": 15
@@ -1035,7 +1035,7 @@ const D={
    {
     "slide": "Top instellingen",
     "titel": "Man I Need",
-    "artiest": "",
+    "artiest": "Olivia Dean",
     "bestand": "man-i-need.mp3",
     "start": 0.0,
     "duur": 15
@@ -1381,7 +1381,7 @@ function playSong(s){stopSong();if(!s||s.ok===false)return;const src=srcOf(s);if
  const full=src+(s.start?`#t=${s.start}`:"");if(pSrc!==full){player.src=full;pSrc=full}else{try{player.currentTime=s.start||0}catch(e){}}
  player.muted=muted;try{player.volume=1}catch(e){}const pr=player.play();if(pr&&pr.catch)pr.catch(()=>{});
  stopT=setTimeout(()=>{if(curSong===s){player.pause();curSong=null;nowEl.classList.remove("show","playing")}},s.duur*1000);
- nowT.innerHTML=`${esc(s.titel||s.bestand)}${s.artiest?` <small>${esc(s.artiest)}</small>`:""}`;nowEl.classList.add("show");nowEl.classList.toggle("playing",!muted)}
+ nowT.innerHTML=s.artiest?`<b>${esc(s.artiest)}</b> <small>· ${esc(s.titel||s.bestand)}</small>`:`<b>${esc(s.titel||s.bestand)}</b>`;nowEl.classList.add("show");nowEl.classList.toggle("playing",!muted)}
 function music(i){const s=songs.find(x=>x.idx===i);if(s)playSong(s);else stopSong()}
 const muteBtn=document.getElementById("mute");
 muteBtn.addEventListener("click",()=>{muted=!muted;player.muted=muted;muteBtn.style.opacity=muted?.45:1;muteBtn.setAttribute("aria-label",muted?"Geluid aan":"Geluid uit");nowEl.classList.toggle("playing",!muted&&!!curSong)});

@@ -1253,13 +1253,13 @@ if(D.synth.length){const Sy=D.synth,last=Sy[Sy.length-1],prev=Sy[Sy.length-2],m=
 
 /* status */
 if(D.status.length){const sc={opgelost:"var(--teal)",actief:"var(--pink)",geannuleerd:"#bdbdbd"},col=(n,i)=>sc[n.toLowerCase()]||PAL[i],top=[...D.status].sort((a,b)=>b[1]-a[1])[0];
- add("Status",{bg:"var(--blush)",ink:"var(--ink)",t:`
+ add("Status",{bg:"var(--teal)",ink:"var(--ink)",t:`
  <p class="kick rv" ${d(.1)}>Van alle aanvragen${D.statusPeriode?" "+esc(D.statusPeriode):""} is</p>
  <div class="big rv" ${d(.2)}><span data-n="${Math.round(top[1]*100)}">0</span>%</div>
  <h2 class="rv" ${d(.3)}>${esc(top[0].toLowerCase())}.</h2>
  ${(()=>{const o=D.status.find(s=>/actief|open/i.test(s[0]));return o?`<p class="rv" ${d(.6)}>${Math.round(o[1]*100)}% staat nog open.</p>`:""})()}`,
  v:`<div class="stack rv" ${d(.45)} style="height:200px">${D.status.map((s,i)=>`<i style="flex:${s[1]};background:${col(s[0],i)};--d:${.6+i*.15}s"></i>`).join("")}</div>
- <div class="legend rv" ${d(1)} style="grid-template-columns:repeat(3,minmax(0,1fr))">${D.status.map((s,i)=>`<div><i style="background:${col(s[0],i)}"></i>${esc(s[0])} · ${Math.round(s[1]*100)}%</div>`).join("")}</div>`});}
+ <div class="legend rv" ${d(1)} style="display:flex;flex-wrap:wrap;gap:12px 34px;white-space:nowrap">${D.status.map((s,i)=>`<div><i style="background:${col(s[0],i)}"></i>${esc(s[0])} · ${Math.round(s[1]*100)}%</div>`).join("")}</div>`});}
 
 /* leveringen */
 if(D.leveringen.length){const L=D.leveringen,mx=Math.max(...L.map(x=>x[1])),last=L[L.length-1];

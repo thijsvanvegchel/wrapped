@@ -17,10 +17,10 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:#07060a;color:#fff;font:26px/1.4 Figtree,system-ui,sans-serif}
-.stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:#181818;--chrome:#fff}
+.stage{position:fixed;left:50%;top:50%;width:var(--W,1600px);height:var(--H,900px);transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:#181818;--chrome:#fff}
 .deck{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.sl{flex:0 0 1600px;height:900px;scroll-snap-align:start;position:relative;overflow:hidden;padding:120px 110px 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:90px;align-items:center;cursor:pointer;user-select:none}
+.sl{flex:0 0 var(--W,1600px);height:var(--H,900px);scroll-snap-align:start;position:relative;overflow:hidden;padding:120px 110px 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:90px;align-items:center;cursor:pointer;user-select:none}
 .sl.one{grid-template-columns:minmax(0,1fr)}
 .L,.R{position:relative;display:flex;flex-direction:column;gap:22px;z-index:1}
 .R{justify-content:center}
@@ -205,7 +205,7 @@ h1.rv,h2.rv{transform:none}
 .L::before,.R::before{content:"";position:absolute;inset:-40px -50px;z-index:-1;pointer-events:none;background:#1b1b1dd9;border-radius:80px;filter:blur(34px)}
 .R::before{background:#1b1b1db3}
 .sl::after{display:none}
-.rib{position:absolute;left:-6%;top:-6%;width:112%;height:112%;pointer-events:none;z-index:0}
+.rib{position:absolute;left:-6%;top:-6%;width:112%;height:112%;object-fit:cover;pointer-events:none;z-index:0}
 .rib.fx{transform:scaleX(-1)}
 .on .rib{animation:rib 16s ease-in-out infinite alternate}
 .on .rib.fx{animation-name:ribx}
@@ -290,6 +290,21 @@ p{color:#e9e9e9}
 .dbar .track{grid-column:auto;height:34px;border-radius:17px}
 .dbar .fill{border-radius:17px}
 .dbar span{font:500 34px Figtree;color:#f4f4f4;text-align:right}
+
+/* staand (mobiel) */
+.portrait .sl{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;align-content:center;gap:56px;padding:170px 64px 130px}
+.portrait .L,.portrait .R{gap:20px}
+.portrait h1{font-size:96px}
+.portrait .big{font-size:190px}
+.portrait .brand{left:64px;top:58px}
+.portrait .now{top:118px}
+.portrait .cols{height:400px!important}
+.portrait .grid100{max-width:560px;margin:0 auto}
+.portrait .ppl{max-width:460px}
+.portrait .start{grid-template-columns:minmax(0,1fr)!important;padding:120px 64px;align-content:center}
+.portrait .start h1{font-size:96px!important}
+.portrait .vinyl{width:300px;height:300px}
+.portrait .L::before,.portrait .R::before{inset:-30px -40px}
 </style>
 </head>
 <body>
@@ -1304,7 +1319,8 @@ fitH();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH);
 segs.innerHTML=S.map(()=>`<div class="seg"><i></i></div>`).join("");
 const slides=[...deck.children],bars=[...segs.querySelectorAll("i")];
 const DURS=slides.map(s=>{let w=0;const tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);while(tw.nextNode())w+=tw.currentNode.nodeValue.trim().split(/\s+/).filter(Boolean).length;return Math.round(Math.min(22000,Math.max(6000,2000+w*280)))});
-const fit=()=>stage.style.setProperty("--k",Math.min(innerWidth/1600,innerHeight/900));fit();addEventListener("resize",()=>{fit();deck.scrollTo({left:Math.max(cur,0)*1600})});
+let SW=1600,SHt=900,portrait=null;
+const fit=()=>{const p=innerWidth/innerHeight<.9,h=p?Math.round(Math.min(2000,Math.max(1400,900*innerHeight/innerWidth))):900;if(p!==portrait||h!==SHt){const flip=p!==portrait;portrait=p;SW=p?900:1600;SHt=h;document.documentElement.classList.toggle("portrait",p);stage.style.setProperty("--W",SW+"px");stage.style.setProperty("--H",SHt+"px");if(flip)fitH()}stage.style.setProperty("--k",Math.min(innerWidth/SW,innerHeight/SHt))};fit();addEventListener("resize",()=>{fit();deck.scrollTo({left:Math.max(cur,0)*SW})});
 
 /* ---------- muziek ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -1337,13 +1353,13 @@ function count(sl){for(const e of sl.querySelectorAll("[data-n]")){const to=+e.d
  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1;e.textContent=nl(to*(1-(1-p)**3),dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
 function activate(i){if(i===cur||i<0||i>=S.length)return;cur=i;el=0;stage.style.setProperty("--chrome",S[i].ink);
  slides.forEach((s,j)=>s.classList.toggle("on",j===i&&started));bars.forEach((b,j)=>b.style.width=j<i?"100%":"0%");if(started){count(slides[i]);music(i)}}
-function go(i){i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*1600,behavior:reduce?"auto":"smooth"});activate(i)}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*SW,behavior:reduce?"auto":"smooth"});activate(i)}
 const waiting=()=>!started||paused||(S[cur].quiz&&!S[cur].done)||S[cur].end;
 function tick(t){const dt=t-last;last=t;
  if(cur>=0&&!waiting()){el+=dt;const T=DURS[cur];bars[cur].style.width=Math.min(100,el/T*100)+"%";if(el>=T)go(cur+1)}
  if(cur>=0&&S[cur].end)bars[cur].style.width="100%";requestAnimationFrame(tick)}
 let st;
-deck.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>activate(Math.round(deck.scrollLeft/1600)),90)});
+deck.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>activate(Math.round(deck.scrollLeft/SW)),90)});
 deck.addEventListener("click",e=>{if(e.target.closest("button"))return;const r=deck.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)});
 const startEl=document.getElementById("start");
 const fsBtn=document.getElementById("fs");

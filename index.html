@@ -1369,20 +1369,22 @@ const songsEl=document.getElementById("songs"),mmss=x=>`${Math.floor(x/60)}:${St
 const srcOf=s=>s.url||(s.bestand?"muziek/"+encodeURIComponent(s.bestand):"");
 const drawSongs=()=>{if(!songsEl)return;songsEl.innerHTML=songs.length?songs.map((s,i)=>`<li class="${s.ok?"ok":""}"><span>${s.ok?"✓":s.ok===false?"✕":"…"}</span><div><b>${esc(s.titel||s.bestand)}</b>${s.artiest?` · ${esc(s.artiest)}`:""}<small>${esc(s.slide)} · vanaf ${mmss(s.start)}, ${s.duur} sec${s.ok===false?` · niet gevonden: muziek/${esc(s.bestand||"?")}`:""}</small></div>${s.ok?`<button class="btn alt pv" data-i="${i}" aria-label="Luister">▶</button>`:""}</li>`).join(""):`<li><span>♪</span><div>Geen nummers ingevuld in de Excel-lijst.</div></li>`;
  for(const bt of songsEl.querySelectorAll(".pv"))bt.addEventListener("click",()=>{const s=songs[+bt.dataset.i];curSong===s?stopSong():playSong(s)})};
-const probe=s=>{const src=srcOf(s);if(!src){s.ok=false;drawSongs();return}const a=new Audio();a.preload="auto";
- a.addEventListener("loadedmetadata",()=>{s.ok=true;s.audio=a;drawSongs()},{once:true});a.addEventListener("error",()=>{s.ok=false;drawSongs()},{once:true});a.src=src};
+const probe=s=>{const src=srcOf(s);if(!src){s.ok=false;drawSongs();return}const a=new Audio();a.preload="metadata";
+ a.addEventListener("loadedmetadata",()=>{s.ok=true;drawSongs()},{once:true});a.addEventListener("error",()=>{s.ok=false;drawSongs()},{once:true});a.src=src};
 songs.forEach(probe);drawSongs();
 const take=fl=>{for(const f of fl){const nf=norm(f.name);for(const s of songs){if((s.bestand&&norm(s.bestand)===nf)||(s.titel&&nf.includes(norm(s.titel)))){if(s.url)URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(f);s.ok=null;s.audio=null;probe(s)}}}};
 const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();a._f=(a._f||0)+1;const id=a._f;const st=()=>{if(a._f!==id)return;const p=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)requestAnimationFrame(st);else if(done)done()};requestAnimationFrame(st)};
 const nowEl=document.getElementById("now"),nowT=document.getElementById("nowt");
-function stopSong(){clearTimeout(stopT);const s=curSong;curSong=null;nowEl.classList.remove("show","playing");if(s&&s.audio){const a=s.audio;a._f=(a._f||0)+1;a.pause();a.volume=0}}
-function playSong(s){stopSong();if(!s||!s.ok||!s.audio)return;curSong=s;const a=s.audio;a.muted=muted;a.pause();try{a.currentTime=s.start}catch(e){}a.volume=0;
- const go2=()=>{if(curSong!==s)return;a.play().then(()=>fade(a,.9,250)).catch(()=>{})};if(a.seeking)a.addEventListener("seeked",go2,{once:true});else go2();
- stopT=setTimeout(()=>{if(curSong===s){fade(a,0,1000,()=>{a.pause();if(curSong===s){curSong=null;nowEl.classList.remove("show","playing")}})}},Math.max(0,s.duur*1000-1000));
+const player=new Audio();player.preload="auto";let pSrc="";
+function stopSong(){clearTimeout(stopT);curSong=null;nowEl.classList.remove("show","playing");try{player.pause()}catch(e){}}
+function playSong(s){stopSong();if(!s||s.ok===false)return;const src=srcOf(s);if(!src)return;curSong=s;
+ const full=src+(s.start?`#t=${s.start}`:"");if(pSrc!==full){player.src=full;pSrc=full}else{try{player.currentTime=s.start||0}catch(e){}}
+ player.muted=muted;try{player.volume=1}catch(e){}const pr=player.play();if(pr&&pr.catch)pr.catch(()=>{});
+ stopT=setTimeout(()=>{if(curSong===s){player.pause();curSong=null;nowEl.classList.remove("show","playing")}},s.duur*1000);
  nowT.innerHTML=`${esc(s.titel||s.bestand)}${s.artiest?` <small>${esc(s.artiest)}</small>`:""}`;nowEl.classList.add("show");nowEl.classList.toggle("playing",!muted)}
 function music(i){const s=songs.find(x=>x.idx===i);if(s)playSong(s);else stopSong()}
 const muteBtn=document.getElementById("mute");
-muteBtn.addEventListener("click",()=>{muted=!muted;for(const s of songs)if(s.audio)s.audio.muted=muted;muteBtn.style.opacity=muted?.45:1;muteBtn.setAttribute("aria-label",muted?"Geluid aan":"Geluid uit");nowEl.classList.toggle("playing",!muted&&!!curSong)});
+muteBtn.addEventListener("click",()=>{muted=!muted;player.muted=muted;muteBtn.style.opacity=muted?.45:1;muteBtn.setAttribute("aria-label",muted?"Geluid aan":"Geluid uit");nowEl.classList.toggle("playing",!muted&&!!curSong)});
 
 /* ---------- lavalamp: de achtergrond van de actieve slide golft zacht ---------- */
 const live=document.createElement("canvas");live.className="rib live";live.setAttribute("aria-hidden","true");

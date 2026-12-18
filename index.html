@@ -1301,12 +1301,6 @@ if(D.prijzen.length)add("Prijzen",{bg:"var(--pink)",ink:"var(--ink)",t:`
  <h2 class="rv" ${d(.1)} style="font-size:84px">De prijzen van ${D.jaar}</h2>`,
  v:D.prijzen.slice(0,4).map((a,i)=>`<div class="award rv" ${d(.3+i*.18)}><span class="av" style="background:${["var(--blue)","var(--tang)","var(--ink)","var(--teal)"][i]}">${esc(String(a[0])[0])}</span><div><b>${esc(a[1])}</b><br><small>${esc(a[0])}${a[2]?" · "+esc(a[2]):""}</small></div></div>`).join("")});
 
-/* persoonlijk woord */
-if(D.woord)add("Persoonlijk woord",{bg:"var(--blush)",ink:"var(--ink)",t:`
- <p class="kick rv" ${d(.1)}>Een persoonlijk woord</p>
- <blockquote class="woord rv" ${d(.3)}>“${esc(D.woord)}”</blockquote>
- ${D.afzender?`<p class="rv sign" ${d(.8)}>${esc(D.afzender)}</p>`:""}`});
-
 /* samenvatting */
 {const t=D.tev,n=t.n.reduce((a,b)=>a+b,0),avg=n?t.cijfers.reduce((a,c,i)=>a+c*t.n[i],0)/n:null,L=D.leveringen[D.leveringen.length-1],F=[...D.functie].sort((a,b)=>b[1]-a[1])[0];
  const items=[["Aanvragen",kA?nl(kA[1]):null],["Geleverd",kL?nl(kL[1]):L?nl(L[1]):null],["Mediaan doorlooptijd",D.dl.p50[1]!=null?D.dl.p50[1]+" dagen":null],["Klantcijfer",avg?nl(avg,2):null],["Grootste fan",F?F[0]:null],["Team",`${D.analisten+D.kwaliteit} mensen`]].filter(x=>x[1]);
@@ -1315,6 +1309,14 @@ if(D.woord)add("Persoonlijk woord",{bg:"var(--blush)",ink:"var(--ink)",t:`
  v:`<div style="position:relative;height:380px"><div class="halo"></div><div class="heart">${Array.from({length:16},(_,k)=>`<i class="${k?"":"top"}" style="transform:translateZ(${-k*2.6}px);${k?`filter:brightness(${(.75-k*.03).toFixed(2)});--a:${k*14}deg`:""}"></i>`).reverse().join("")}</div></div>
  <h2 class="rv" ${d(.4)} style="font-size:64px;text-align:center">${esc(D.afsluiter||"")}</h2>
  <button class="again rv" ${d(.7)} id="again" style="align-self:center">Nog een keer</button>`});}
+
+/* persoonlijk woord */
+if(D.woord)add("Persoonlijk woord",{bg:"var(--blush)",ink:"var(--ink)",t:`
+ <p class="kick rv" ${d(.1)}>Een persoonlijk woord</p>
+ <blockquote class="woord rv" ${d(.3)}>“${esc(D.woord)}”</blockquote>
+ ${D.afzender?`<p class="rv sign" ${d(.8)}>${esc(D.afzender)}</p>`:""}`});
+
+if(S.length){S.forEach(s=>s.end=0);S[S.length-1].end=1}
 
 /* ---------- decoratie en render ---------- */
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;

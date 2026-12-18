@@ -1006,7 +1006,8 @@ const D={
     "artiest": "BLACKPINK",
     "bestand": "ddu-du-ddu-du.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Aantal aanvragen",
@@ -1014,7 +1015,8 @@ const D={
     "artiest": "Alex Warren",
     "bestand": "ordinary.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": true
    },
    {
     "slide": "Status",
@@ -1022,7 +1024,8 @@ const D={
     "artiest": "Bruno Mars",
     "bestand": "i-just-might.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Grootste fan",
@@ -1030,7 +1033,8 @@ const D={
     "artiest": "George Ezra",
     "bestand": "budapest.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Top instellingen",
@@ -1038,7 +1042,8 @@ const D={
     "artiest": "Olivia Dean",
     "bestand": "man-i-need.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Internationaal en synthetisch",
@@ -1046,7 +1051,8 @@ const D={
     "artiest": "Het Goede Doel",
     "bestand": "belgie.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Leveringen",
@@ -1054,7 +1060,8 @@ const D={
     "artiest": "Queen",
     "bestand": "another-one-bites-the-dust.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Type instelling",
@@ -1062,7 +1069,8 @@ const D={
     "artiest": "Taylor Swift",
     "bestand": "the-fate-of-ophelia.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Doorlooptijd",
@@ -1070,7 +1078,8 @@ const D={
     "artiest": "All Saints",
     "bestand": "black-coffee.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Invloed op doorlooptijd",
@@ -1078,7 +1087,8 @@ const D={
     "artiest": "The Beatles",
     "bestand": "hey-jude.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Synthetische data",
@@ -1086,7 +1096,8 @@ const D={
     "artiest": "Bastille",
     "bestand": "bastille.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Klanttevredenheid",
@@ -1094,7 +1105,8 @@ const D={
     "artiest": "The Weeknd",
     "bestand": "blinding-lights.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Waar ging de tijd heen",
@@ -1102,7 +1114,8 @@ const D={
     "artiest": "Dolly Parton",
     "bestand": "9-to-5.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Soorten aanvragen",
@@ -1110,7 +1123,8 @@ const D={
     "artiest": "Jamie Miller",
     "bestand": "babydoll.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Samenvatting",
@@ -1118,7 +1132,8 @@ const D={
     "artiest": "Justen de Wildt",
     "bestand": "cheerio.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    },
    {
     "slide": "Persoonlijk woord",
@@ -1126,7 +1141,8 @@ const D={
     "artiest": "Wham!",
     "bestand": "05. Wham - Last Christmas.mp3",
     "start": 0.0,
-    "duur": 15
+    "duur": 15,
+    "stop": false
    }
   ]
  }
@@ -1374,7 +1390,7 @@ const fit=()=>{const p=innerWidth/innerHeight<.9,h=p?Math.round(Math.min(2000,Ma
 /* ---------- muziek ---------- */
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const songs=(MZ.slides||[]).map(s=>({...s,start:+s.start||0,duur:+s.duur||15,idx:S.findIndex(x=>x.name===s.slide)})).filter(s=>s.idx>=0&&(s.bestand||s.titel));
-for(const s of songs)DURS[s.idx]=Math.max(DURS[s.idx],s.duur*1000+800);
+for(const s of songs)DURS[s.idx]=s.stop?s.duur*1000:Math.max(DURS[s.idx],s.duur*1000+800);
 let muted=false,curSong=null,stopT=null;
 const songsEl=document.getElementById("songs"),mmss=x=>`${Math.floor(x/60)}:${String(Math.round(x%60)).padStart(2,"0")}`;
 const srcOf=s=>s.url||(s.bestand?"muziek/"+encodeURIComponent(s.bestand):"");
